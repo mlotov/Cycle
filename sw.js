@@ -1,7 +1,7 @@
 // При обновлении файлов сайта поменяй v1 на v2 и т. д.
 const ROOT = self.registration.scope;
 const PREFIX = "cycle-shell:" + new URL(ROOT).pathname + ":";
-const CACHE = PREFIX + "v1";
+const CACHE = PREFIX + "v2";
 const FILES = ["./", "./index.html", "./cycle.js", "./manifest.webmanifest", "./icon.svg"]
   .map(path => new URL(path, ROOT).href);
 

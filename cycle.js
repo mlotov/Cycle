@@ -259,7 +259,7 @@ function drawHome() {
   const elapsed = last ? diff(last.start, asOf) : null;
   text("cycleDay", last ? elapsed + 1 : "—");
   text("homeTitle", last ? "С последнего начала" : "Начнём с первой даты");
-  text("homeText", last ? `Последняя отметка: ${dateText(last.start)}.`
+  text("homeText", last ? `Последняя отметка: ${dateText(last.start)}`
     : "Отметь первый день месячных или импортируй свою историю в разделе «Мой Cycle».");
 
   if (last && elapsed >= 90)
@@ -279,7 +279,7 @@ function drawHome() {
     return;
   }
   text("point", `Ориентир: ${dateText(plus(last.start, model.point))}`);
-  text("windowText", `Окно начала: ${dateText(plus(last.start, model.low))} — ${dateText(plus(last.start, model.high))}.`);
+  text("windowText", `Окно начала: ${dateText(plus(last.start, model.low))} — ${dateText(plus(last.start, model.high))}`);
   let info = "Это исходный прогноз по завершённым циклам. Окно отражает прошлый разброс и ошибки, но не гарантирует дату.";
   if (elapsed >= model.point) {
     const longer = rows.map(r => r.length).filter(n => n > elapsed);
