@@ -1,13 +1,15 @@
 {
   "id": "./",
-  "name": "Cycle — личный календарь",
+  "name": "Cycle — твой ритм и забота",
   "short_name": "Cycle",
+  "description": "Личный трекер цикла: календарь, дневник самочувствия и адаптивный прогноз. Данные остаются на устройстве.",
   "lang": "ru",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#fff8fb",
-  "theme_color": "#fff7fa",
+  "orientation": "portrait",
+  "background_color": "#FFF8FA",
+  "theme_color": "#FF7FA4",
   "icons": [
     {
       "src": "./icon.svg",

@@ -1,308 +1,3353 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="system">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#fff7fa">
-  <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Cycle — мой календарь</title>
-  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <title>Cycle — твой ритм и забота</title>
+  <meta name="description" content="Cycle — приватный трекер женского здоровья с адаптивным прогнозом.">
+  <meta name="theme-color" content="#FF7FA4">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Cycle">
   <link rel="manifest" href="./manifest.webmanifest">
-
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.svg">
   <style>
-    :root {
-      color-scheme: light;
-      --bg:#fff8fb; --card:#fff; --ink:#332538; --muted:#6e606f;
-      --line:#eadde7; --pink:#a73261; --onpink:#fff;
-      --soft:#fbe5ef; --lilac:#ede8fc; --violet:#67508f;
-      --field:#fffafd; --shadow:0 12px 44px #6336550c;
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+    :root{
+      color-scheme:light;
+      --bg:#FFF8FA;
+      --glow1:rgba(255,173,199,.55);
+      --glow2:rgba(194,174,255,.42);
+      --glow3:rgba(141,235,225,.35);
+      --card:rgba(255,255,255,.78);
+      --card-strong:#fff;
+      --card-border:rgba(255,255,255,.95);
+      --input-bg:#fff;
+      --text:#312738;
+      --muted:#8E8398;
+      --line:rgba(69,45,88,.09);
+      --pink:#FF6F96;
+      --pink-strong:#F64E82;
+      --pink-soft:#FFE1EA;
+      --lav:#A88BF7;
+      --lav-soft:#EEE7FF;
+      --teal:#4FC8BE;
+      --teal-soft:#DDF7F3;
+      --teal-dark:#129E94;
+      --danger:#F05E6B;
+      --danger-soft:#FFE2E5;
+      --ring-track:rgba(255,111,150,.13);
+      --shadow:0 18px 55px rgba(170,96,128,.14);
+      --shadow-soft:0 8px 24px rgba(170,96,128,.08);
+      --nav-bg:rgba(255,255,255,.82);
+      --overlay:rgba(35,20,40,.48);
     }
-    :root[data-theme="dark"] {
+    html[data-theme="dark"]{
       color-scheme:dark;
-      --bg:#19151e; --card:#25202b; --ink:#f7edf5; --muted:#c2b1bf;
-      --line:#473a49; --pink:#ffa2c5; --onpink:#381425;
-      --soft:#472a3b; --lilac:#342e48; --violet:#c7b4ff;
-      --field:#211c26; --shadow:none;
+      --bg:#17131E;
+      --glow1:rgba(255,111,150,.16);
+      --glow2:rgba(168,139,247,.14);
+      --glow3:rgba(79,200,190,.10);
+      --card:rgba(39,32,49,.78);
+      --card-strong:#241D2E;
+      --card-border:rgba(255,255,255,.08);
+      --input-bg:rgba(255,255,255,.05);
+      --text:#F8F1FA;
+      --muted:#B3A7BD;
+      --line:rgba(255,255,255,.09);
+      --pink-soft:rgba(255,111,150,.16);
+      --lav-soft:rgba(168,139,247,.16);
+      --teal-soft:rgba(79,200,190,.15);
+      --teal-dark:#7EE8DF;
+      --danger-soft:rgba(240,94,107,.16);
+      --ring-track:rgba(255,255,255,.08);
+      --shadow:0 18px 55px rgba(0,0,0,.30);
+      --shadow-soft:0 8px 24px rgba(0,0,0,.18);
+      --nav-bg:rgba(31,25,40,.86);
+      --overlay:rgba(0,0,0,.58);
     }
-    * { box-sizing:border-box }
-    [hidden] { display:none!important }
-    body {
-      margin:0; min-height:100vh; color:var(--ink);
-      background:radial-gradient(ellipse at 85% 0,var(--lilac),transparent 36rem),var(--bg);
-      font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;
+    @media (prefers-color-scheme:dark){
+      html[data-theme="system"]{
+        color-scheme:dark;
+        --bg:#17131E;
+        --glow1:rgba(255,111,150,.16);
+        --glow2:rgba(168,139,247,.14);
+        --glow3:rgba(79,200,190,.10);
+        --card:rgba(39,32,49,.78);
+        --card-strong:#241D2E;
+        --card-border:rgba(255,255,255,.08);
+        --input-bg:rgba(255,255,255,.05);
+        --text:#F8F1FA;
+        --muted:#B3A7BD;
+        --line:rgba(255,255,255,.09);
+        --pink-soft:rgba(255,111,150,.16);
+        --lav-soft:rgba(168,139,247,.16);
+        --teal-soft:rgba(79,200,190,.15);
+        --teal-dark:#7EE8DF;
+        --danger-soft:rgba(240,94,107,.16);
+        --ring-track:rgba(255,255,255,.08);
+        --shadow:0 18px 55px rgba(0,0,0,.30);
+        --shadow-soft:0 8px 24px rgba(0,0,0,.18);
+        --nav-bg:rgba(31,25,40,.86);
+        --overlay:rgba(0,0,0,.58);
+      }
     }
-    header,main { width:min(100% - 28px,760px); margin:auto }
-    header { display:flex; align-items:center; justify-content:space-between; padding:23px 0 12px }
-    .brand { display:flex; align-items:center; gap:10px; font-size:25px; font-weight:800; letter-spacing:-1px }
-    .brand img { width:36px; border-radius:12px }
-    main { padding:4px 0 calc(100px + env(safe-area-inset-bottom)) }
-    h1,h2,h3,p { margin:0 }
-    h1 { font-size:clamp(1.85rem,6vw,2.65rem); line-height:1.12; letter-spacing:-.05em }
-    h2 { font-size:1.24rem; line-height:1.3; letter-spacing:-.025em }
-    h3 { font-size:1rem }
-    p + p { margin-top:7px }
-    .muted,small { color:var(--muted) }
-    .kicker { color:var(--violet); font-size:.73rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase }
-    .card,.metric {
-      background:var(--card); border:1px solid var(--line);
-      border-radius:24px; padding:clamp(16px,4vw,26px); box-shadow:var(--shadow);
+    body{
+      margin:0;
+      min-height:100dvh;
+      font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 12% 0%,var(--glow1),transparent 36%),
+        radial-gradient(circle at 100% 8%,var(--glow2),transparent 42%),
+        radial-gradient(circle at 50% 100%,var(--glow3),transparent 46%),
+        var(--bg);
+      background-attachment:fixed;
+      -webkit-font-smoothing:antialiased;
+      overflow-x:hidden;
     }
-    .card,.page>h1,.metrics { margin-bottom:14px }
-    .card>h2,.card>.kicker,.card>h1 { margin-bottom:9px }
-    .hero { background:linear-gradient(135deg,var(--card),var(--soft) 75%,var(--lilac)) }
-    .heroBody,.row,.pager,.histRow { display:flex; align-items:center; gap:12px }
-    .heroBody { margin:19px 0; gap:clamp(14px,4vw,28px) }
-    .dial {
-      flex:none; width:clamp(100px,26vw,135px); aspect-ratio:1; border-radius:50%;
-      background:linear-gradient(var(--card),var(--card)) padding-box,
-                 conic-gradient(from 40deg,#f58eb2,#c4a3ed,#efd6f2,#f58eb2) border-box;
-      border:8px solid transparent; display:grid; place-content:center; text-align:center;
+    body.modal-open{overflow:hidden}
+    button,input,select,textarea{font:inherit}
+    button{background:none;border:none;color:inherit;padding:0;cursor:pointer}
+    button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+      outline:2px solid var(--lav);
+      outline-offset:2px;
     }
-    .dial b { font-size:clamp(1.8rem,8vw,2.9rem); line-height:1.08; letter-spacing:-.07em }
-    .dial small { font-size:.73rem }
-    .row { flex-wrap:wrap }
-    button,input,select,textarea { font:inherit }
-    button {
-      border:0; border-radius:14px; padding:10px 15px; cursor:pointer;
-      background:var(--pink); color:var(--onpink); font-weight:680;
+    [hidden]{display:none!important}
+    ::selection{background:var(--pink-soft);color:var(--pink-strong)}
+    h1,h2,h3,p{margin:0}
+    .app-shell{
+      width:min(100%,680px);
+      margin:0 auto;
+      min-height:100dvh;
+      padding:calc(12px + env(safe-area-inset-top)) 16px calc(116px + env(safe-area-inset-bottom));
     }
-    button:hover { filter:brightness(.96) }
-    button:disabled { opacity:.55; cursor:default }
-    .quiet { color:var(--ink); background:var(--soft) }
-    .danger { color:var(--pink); background:transparent; border:1px solid var(--line) }
-    :focus-visible { outline:3px solid var(--violet); outline-offset:2px }
-    form,.stack { display:grid; gap:13px; margin-top:14px }
-    label { display:grid; gap:5px; font-size:.91rem; font-weight:620 }
-    input:not([type=checkbox]),select,textarea {
-      width:100%; min-width:0; padding:10px 12px; color:var(--ink); background:var(--field);
-      border:1px solid var(--line); border-radius:12px;
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:4px 2px 18px;
     }
-    textarea { resize:vertical; min-height:78px }
-    input[type=checkbox] { accent-color:var(--pink); width:1.1rem; height:1.1rem }
-    .check,.chip { display:inline-flex; flex-direction:row; align-items:center; gap:7px; font-weight:500 }
-    .pair,.metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px }
-    .metric { padding:15px 18px; display:grid; gap:3px }
-    .metric b { font-size:1.55rem; letter-spacing:-.04em }
-    .notice { background:var(--lilac); color:var(--ink); padding:12px 15px; border-radius:16px; margin:8px 0 14px }
-    .gate { max-width:490px; margin:6vh auto 0 }
-    .gate form { margin:18px 0 }
-    .love { background:linear-gradient(120deg,var(--soft),var(--card)); border-style:dashed }
-    .pager { justify-content:space-between; margin-bottom:14px }
-    .week,.grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px }
-    .week { text-align:center; color:var(--muted); font-size:.78rem; margin-bottom:6px }
-    .day {
-      position:relative; color:var(--ink); background:var(--field); border:2px solid transparent;
-      border-radius:12px; padding:0; height:clamp(38px,9vw,52px); font-weight:550;
+    .brand{display:flex;align-items:center;gap:11px;min-width:0}
+    .brand-mark{
+      width:40px;height:40px;border-radius:15px;
+      background:linear-gradient(135deg,var(--pink),var(--lav));
+      display:grid;place-items:center;color:#fff;flex:0 0 auto;
+      box-shadow:0 10px 24px rgba(246,78,130,.25);
     }
-    .day.fact { background:var(--pink); color:var(--onpink) }
-    .day.pred { border:2px dashed var(--violet); color:var(--violet) }
-    .day.today { text-decoration:underline; text-underline-offset:4px }
-    .day.selected { outline:2px solid var(--ink); outline-offset:-2px }
-    .day.noted::after { content:""; position:absolute; width:5px; height:5px; border-radius:50%; background:currentColor; bottom:3px; left:calc(50% - 2.5px) }
-    .legend { font-size:.81rem; color:var(--muted); margin:12px 0 }
-    details { border-top:1px solid var(--line); margin-top:15px; padding-top:12px }
-    summary { cursor:pointer; font-weight:700 }
-    fieldset { margin:0; border:1px solid var(--line); border-radius:14px; padding:10px }
-    legend { color:var(--muted); font-size:.88rem }
-    .chips { display:flex; flex-wrap:wrap; gap:6px }
-    .chip { background:var(--lilac); border-radius:20px; padding:4px 9px; font-size:.84rem }
-    .barRow { display:grid; grid-template-columns:6.4rem 1fr 3rem; gap:9px; align-items:center; font-size:.82rem; margin:9px 0 }
-    .track { background:var(--field); border-radius:12px; overflow:hidden; height:12px }
-    .bar { height:100%; border-radius:12px; background:linear-gradient(90deg,#c5a2e8,#ee81a9) }
-    .histRow { justify-content:space-between; padding:9px 0; border-bottom:1px solid var(--line) }
-    .histRow small { text-align:right }
-    .tabs {
-      position:fixed; bottom:calc(9px + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%);
-      width:min(96%,530px); display:grid; grid-template-columns:repeat(4,1fr); gap:3px;
-      padding:6px; background:var(--card); border:1px solid var(--line); border-radius:22px;
-      box-shadow:0 6px 30px #26152d22;
+    .brand-mark svg{width:23px;height:23px}
+    .brand-name{font-size:20px;font-weight:850;letter-spacing:-.03em;line-height:1}
+    .brand-sub{font-size:11px;color:var(--muted);margin-top:3px}
+    .icon-btn{
+      width:40px;height:40px;border-radius:14px;
+      display:grid;place-items:center;flex:0 0 auto;
+      background:var(--card);border:1px solid var(--card-border);
+      color:var(--muted);box-shadow:var(--shadow-soft);
+      transition:transform .15s ease,color .15s ease;
     }
-    .tabs button { background:transparent; color:var(--muted); font-size:.79rem; padding:8px 2px; border-radius:16px }
-    .tabs button span { display:block; font-size:1.1rem; line-height:1.1; margin-bottom:3px }
-    .tabs [aria-current=page] { color:var(--pink); background:var(--soft) }
-    #toast {
-      position:fixed; z-index:4; left:50%; bottom:calc(86px + env(safe-area-inset-bottom));
-      transform:translateX(-50%); width:max-content; max-width:min(92vw,620px);
-      background:var(--ink); color:var(--bg); padding:11px 16px; border-radius:15px;
+    .icon-btn:hover{color:var(--pink-strong)}
+    .icon-btn:active{transform:scale(.95)}
+    .icon-btn svg{width:20px;height:20px}
+    .page{display:grid;gap:16px;animation:fadeUp .36s ease both}
+    .page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+    .eyebrow{
+      font-size:11px;font-weight:800;text-transform:uppercase;
+      letter-spacing:.14em;color:var(--pink-strong);
+      margin-bottom:6px;
     }
-    @media(max-width:390px) { .pair { grid-template-columns:1fr } .heroBody { gap:10px } }
-    @media print {
-      body { background:white; color:black }
-      header,.tabs,.noPrint,#toast { display:none!important }
-      main { width:100%; padding:0 }
-      .card,.metric { box-shadow:none; background:white; border-color:#bbb; break-inside:avoid }
-      .histRow button { color:black; background:none; padding:0 }
+    .hello,.page-title{
+      font-size:27px;font-weight:850;letter-spacing:-.045em;
+      line-height:1.08;
+    }
+    .page-title{font-size:29px}
+    .page-sub,.hello-sub{font-size:13px;line-height:1.5;color:var(--muted);margin-top:7px}
+    .heart{color:var(--pink);font-weight:500}
+    .card{
+      background:var(--card);
+      border:1px solid var(--card-border);
+      border-radius:26px;
+      box-shadow:var(--shadow);
+      padding:18px;
+      backdrop-filter:blur(20px);
+      -webkit-backdrop-filter:blur(20px);
+    }
+    .section-head{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      margin-bottom:12px;
+    }
+    .section-head h2{font-size:17px;font-weight:820;letter-spacing:-.025em}
+    .link-btn{
+      color:var(--pink-strong);font-size:12px;font-weight:800;
+      white-space:nowrap;
+    }
+    .link-btn:hover{text-decoration:underline}
+    .note{font-size:13px;line-height:1.55;color:var(--muted)}
+    .privacy-note{
+      font-size:12px;line-height:1.5;color:var(--muted);
+      background:var(--lav-soft);border-radius:15px;padding:11px 13px;
+    }
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      border:1px solid transparent;border-radius:16px;
+      padding:12px 16px;font-size:14px;font-weight:800;
+      transition:transform .15s ease,box-shadow .15s ease,background .15s ease;
+      white-space:nowrap;
+    }
+    .btn:active{transform:scale(.98)}
+    .btn-primary{
+      background:linear-gradient(135deg,var(--pink),var(--pink-strong));
+      color:#fff;box-shadow:0 12px 28px rgba(246,78,130,.30);
+    }
+    .btn-soft{background:var(--pink-soft);color:var(--pink-strong)}
+    .btn-ghost{background:transparent;color:var(--muted);border-color:var(--line)}
+    .btn-danger-soft{background:var(--danger-soft);color:var(--danger)}
+    .btn-full{width:100%}
+    .btn-sm{padding:9px 13px;font-size:12.5px;border-radius:13px}
+    .btn-row{display:flex;gap:8px;width:100%;flex-wrap:wrap}
+    .btn-row .btn{flex:1;min-width:120px}
+    .hero-card{
+      display:grid;justify-items:center;gap:15px;
+      padding:22px 18px 18px;
+      background:
+        radial-gradient(circle at 50% 12%,var(--pink-soft),transparent 56%),
+        var(--card);
+      overflow:hidden;
+      position:relative;
+    }
+    .hero-card::after{
+      content:"";position:absolute;width:170px;height:170px;border-radius:50%;
+      border:1px solid var(--pink-soft);right:-80px;top:-80px;pointer-events:none;
+    }
+    .cycle-ring-wrap{position:relative;width:228px;height:228px;max-width:100%;display:grid;place-items:center}
+    .ring-svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+    .ring-track{fill:none;stroke:var(--ring-track);stroke-width:14}
+    .ring-progress{
+      fill:none;stroke:url(#ringGrad);stroke-width:14;stroke-linecap:round;
+      transition:stroke-dashoffset .6s cubic-bezier(.22,1,.36,1);
+      filter:drop-shadow(0 4px 10px rgba(255,111,150,.25));
+    }
+    .ring-center{
+      position:relative;z-index:1;display:grid;justify-items:center;gap:5px;
+      text-align:center;padding:0 28px;
+    }
+    .ring-kicker{
+      font-size:10px;font-weight:850;text-transform:uppercase;
+      letter-spacing:.17em;color:var(--muted);
+    }
+    .ring-number{
+      font-size:58px;font-weight:900;letter-spacing:-.07em;line-height:.95;
+    }
+    .ring-sub{
+      font-size:12.5px;line-height:1.4;color:var(--muted);font-weight:650;
+      max-width:145px;
+    }
+    .hero-actions{width:100%;display:grid;gap:9px}
+    .period-status{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      font-size:12px;color:var(--pink-strong);font-weight:800;
+    }
+    .status-dot{
+      width:7px;height:7px;border-radius:50%;background:var(--pink);
+      box-shadow:0 0 0 5px var(--pink-soft);
+    }
+    .week-strip{
+      display:grid;grid-template-columns:repeat(7,1fr);gap:4px;
+      padding:2px 0;
+    }
+    .week-day{
+      min-height:64px;border-radius:18px;display:flex;flex-direction:column;
+      align-items:center;justify-content:center;gap:4px;
+      border:1px solid transparent;position:relative;
+      transition:background .15s ease,border-color .15s ease,transform .15s ease;
+    }
+    .week-day:hover{background:var(--card)}
+    .week-day:active{transform:scale(.96)}
+    .week-day .wd{font-size:10px;text-transform:uppercase;color:var(--muted);letter-spacing:.05em;font-weight:800}
+    .week-day .dn{
+      width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+      font-size:13px;font-weight:750;border:1.5px solid transparent;
+    }
+    .week-day.today{background:var(--card);border-color:var(--card-border);box-shadow:var(--shadow-soft)}
+    .week-day.today .dn{background:var(--lav-soft);border-color:var(--lav);font-weight:900}
+    .week-day.period .dn{
+      background:linear-gradient(135deg,var(--pink),var(--pink-strong));
+      color:#fff;border-color:transparent;box-shadow:0 6px 14px rgba(246,78,130,.25);
+    }
+    .week-day.pred .dn{
+      color:var(--pink-strong);border:1.5px dashed var(--pink);background:transparent;
+    }
+    .week-day.today.period .dn,
+    .week-day.today.pred .dn{font-weight:900}
+    .log-dot{
+      position:absolute;bottom:6px;width:4px;height:4px;border-radius:50%;
+      background:var(--lav);display:block;
+    }
+    .prediction-card{
+      display:grid;gap:12px;
+      background:
+        linear-gradient(145deg,var(--card),rgba(238,231,255,.55));
+    }
+    .pred-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+    .pred-date{font-size:18px;font-weight:850;letter-spacing:-.025em;line-height:1.2}
+    .pred-range{font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.4}
+    .pred-note{font-size:12.5px;line-height:1.55;color:var(--muted)}
+    .conf-pill{
+      display:inline-flex;align-items:center;justify-content:center;
+      border-radius:999px;padding:6px 9px;font-size:10px;font-weight:850;
+      text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;
+      background:var(--lav-soft);color:var(--lav);border:1px solid transparent;
+    }
+    .conf-high{background:var(--teal-soft);color:var(--teal-dark)}
+    .conf-medium{background:var(--lav-soft);color:var(--lav)}
+    .conf-low{background:var(--pink-soft);color:var(--pink-strong)}
+    .conf-very_low{background:var(--danger-soft);color:var(--danger)}
+    .love-card{
+      position:relative;overflow:hidden;
+      background:
+        radial-gradient(circle at 100% 0%,rgba(255,255,255,.28),transparent 36%),
+        linear-gradient(135deg,rgba(255,111,150,.90),rgba(168,139,247,.90));
+      color:#fff;border-color:rgba(255,255,255,.32);
+      box-shadow:0 18px 46px rgba(184,105,196,.26);
+    }
+    .love-card::before{
+      content:"";position:absolute;width:120px;height:120px;border-radius:50%;
+      border:1px solid rgba(255,255,255,.28);right:-35px;bottom:-55px;
+    }
+    .love-title{
+      font-size:10px;text-transform:uppercase;letter-spacing:.16em;
+      font-weight:850;opacity:.85;margin-bottom:8px;
+    }
+    .love-message{font-size:15px;line-height:1.5;font-weight:700;max-width:92%}
+    .love-footer{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      margin-top:14px;font-size:12px;font-weight:750;opacity:.92;
+    }
+    .love-days{
+      display:inline-flex;align-items:center;border-radius:999px;
+      padding:6px 9px;background:rgba(255,255,255,.16);
+      font-size:11px;font-weight:800;backdrop-filter:blur(8px);
+    }
+    .mood-row{
+      display:grid;grid-template-columns:repeat(5,1fr);gap:7px;
+    }
+    .mood-btn{
+      display:grid;justify-items:center;gap:5px;padding:10px 4px;
+      border-radius:17px;border:1px solid transparent;
+      transition:background .15s ease,transform .15s ease,border-color .15s ease;
+    }
+    .mood-btn:hover{background:var(--pink-soft)}
+    .mood-btn:active{transform:scale(.96)}
+    .mood-btn.selected{background:var(--pink-soft);border-color:var(--pink)}
+    .mood-emoji{font-size:24px;line-height:1}
+    .mood-label{font-size:9.5px;line-height:1.2;color:var(--muted);text-align:center;font-weight:700}
+    .mood-btn.selected .mood-label{color:var(--pink-strong)}
+    .mini-grid{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(124px,1fr));
+      gap:10px;
+    }
+    .mini-card{
+      display:grid;gap:5px;text-align:left;
+      background:var(--card);border:1px solid var(--card-border);
+      border-radius:20px;padding:14px;box-shadow:var(--shadow-soft);
+      min-height:92px;align-content:space-between;
+    }
+    button.mini-card{transition:transform .15s ease,background .15s ease}
+    button.mini-card:hover{background:var(--card-strong)}
+    button.mini-card:active{transform:scale(.97)}
+    .mini-icon{font-size:18px;line-height:1}
+    .mini-label{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:850}
+    .mini-value{font-size:16px;font-weight:850;letter-spacing:-.02em}
+    .mini-value.small{font-size:13px;line-height:1.25}
+    .stat-grid{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:9px;
+    }
+    .stat-card{
+      background:var(--card);border:1px solid var(--card-border);
+      border-radius:20px;padding:13px 12px;box-shadow:var(--shadow-soft);
+      display:grid;gap:6px;align-content:space-between;min-height:90px;
+    }
+    .stat-label{font-size:10px;line-height:1.2;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+    .stat-value{font-size:21px;font-weight:900;letter-spacing:-.04em;line-height:1.05}
+    .stat-value small{font-size:11px;font-weight:750;color:var(--muted);letter-spacing:0}
+    .cycle-chart{
+      display:flex;align-items:flex-end;gap:7px;height:176px;
+      padding:16px 2px 0;overflow-x:auto;
+    }
+    .chart-col{
+      flex:1;min-width:32px;display:flex;flex-direction:column;
+      align-items:center;justify-content:flex-end;gap:6px;
+    }
+    .chart-val{font-size:10px;font-weight:800;color:var(--muted)}
+    .chart-bar{
+      width:100%;max-width:26px;min-height:8px;border-radius:999px 999px 8px 8px;
+      background:linear-gradient(180deg,var(--pink),var(--lav));
+      box-shadow:0 8px 18px rgba(166,111,255,.18);
+    }
+    .chart-label{font-size:10px;color:var(--muted);white-space:nowrap}
+    .model-list{display:grid;gap:12px;margin-top:12px}
+    .model-row{display:grid;gap:6px}
+    .model-head,.model-meta{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .model-head{font-size:12px;font-weight:800}
+    .model-head span:last-child,.model-meta{font-size:10.5px;color:var(--muted);font-weight:650}
+    .model-bar{height:7px;border-radius:999px;background:var(--line);overflow:hidden}
+    .model-bar i{
+      display:block;height:100%;border-radius:inherit;
+      background:linear-gradient(90deg,var(--pink),var(--lav));
+    }
+    .insight-list{display:grid;gap:10px}
+    .insight-item{
+      display:flex;gap:9px;align-items:flex-start;
+      font-size:13px;line-height:1.5;color:var(--text);
+    }
+    .insight-item b{color:var(--pink-strong);font-size:15px;line-height:1.2}
+    .legend{
+      display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;
+      margin-bottom:12px;
+    }
+    .legend-item{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);font-weight:700}
+    .legend-dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:0 0 auto}
+    .legend-dot.p{background:var(--pink)}
+    .legend-dot.f{background:var(--teal)}
+    .legend-dot.o{background:var(--teal-dark)}
+    .legend-dot.pred{background:transparent;border:1.5px dashed var(--pink)}
+    .legend-dot.note{background:var(--lav)}
+    .history-list{display:grid;gap:10px}
+    .history-item{
+      padding:16px;border-radius:22px;
+      background:var(--card);border:1px solid var(--card-border);
+      box-shadow:var(--shadow-soft);
+    }
+    .history-item.current{
+      background:linear-gradient(145deg,var(--pink-soft),var(--card));
+      border-color:var(--pink-soft);
+    }
+    .history-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+    .history-title{font-size:17px;font-weight:850;letter-spacing:-.025em}
+    .history-sub{font-size:12px;color:var(--muted);margin-top:4px}
+    .history-head .icon-btn{width:34px;height:34px;border-radius:12px;box-shadow:none;background:transparent}
+    .history-head .icon-btn svg{width:17px;height:17px}
+    .dot-strip{display:flex;flex-wrap:wrap;gap:4px;margin-top:13px}
+    .dot-strip i{width:7px;height:7px;border-radius:50%;background:var(--line);display:block}
+    .dot-strip i.p{background:var(--pink)}
+    .dot-strip i.f{background:var(--teal);opacity:.85}
+    .dot-strip i.o{background:var(--teal-dark)}
+    .calendar-card{display:grid;gap:12px}
+    .cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .cal-title{font-size:19px;font-weight:850;letter-spacing:-.025em}
+    .cal-actions{display:flex;align-items:center;gap:6px}
+    .cal-nav{
+      width:35px;height:35px;border-radius:12px;display:grid;place-items:center;
+      background:var(--card);border:1px solid var(--card-border);color:var(--muted);
+      box-shadow:var(--shadow-soft);font-size:17px;font-weight:800;
+    }
+    .cal-today-btn{
+      border-radius:999px;padding:8px 11px;background:var(--pink-soft);
+      color:var(--pink-strong);font-size:11px;font-weight:850;
+    }
+    .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+    .cal-weekday{
+      text-align:center;font-size:10px;font-weight:800;color:var(--muted);
+      padding:5px 0 7px;text-transform:uppercase;letter-spacing:.04em;
+    }
+    .day-cell{
+      position:relative;aspect-ratio:1;border-radius:14px;
+      display:grid;place-items:center;font-size:13px;font-weight:700;
+      color:var(--text);transition:background .15s ease,transform .15s ease;
+    }
+    .day-cell:hover{background:var(--pink-soft)}
+    .day-cell:active{transform:scale(.94)}
+    .day-cell.outside{opacity:.38;color:var(--muted)}
+    .day-cell.today{outline:2px solid var(--pink);outline-offset:-2px;z-index:1}
+    .day-cell.selected{outline:3px solid var(--lav);outline-offset:-3px;z-index:2}
+    .day-cell.period{
+      background:linear-gradient(135deg,var(--pink),var(--pink-strong));
+      color:#fff;box-shadow:0 8px 18px rgba(246,78,130,.26);
+    }
+    .day-cell.predicted-period{
+      background:var(--pink-soft);color:var(--pink-strong);
+      border:1.5px dashed var(--pink);
+    }
+    .day-cell.fertile{background:var(--teal-soft);color:var(--teal-dark)}
+    .day-cell.ovulation{background:var(--teal);color:#fff;box-shadow:0 7px 16px rgba(79,200,190,.25)}
+    .day-cell.has-log::after{
+      content:"";position:absolute;bottom:5px;width:4px;height:4px;border-radius:50%;
+      background:var(--lav);
+    }
+    .day-cell.period.has-log::after{background:#fff}
+    .day-detail{display:grid;gap:12px}
+    .day-detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+    .day-detail-date{font-size:17px;font-weight:850;letter-spacing:-.02em;line-height:1.25}
+    .tag-row{display:flex;flex-wrap:wrap;gap:6px}
+    .tag{
+      display:inline-flex;align-items:center;border-radius:999px;
+      padding:6px 9px;font-size:10.5px;font-weight:800;
+      background:var(--lav-soft);color:var(--lav);
+    }
+    .tag-period{background:var(--pink-soft);color:var(--pink-strong)}
+    .tag-pred{background:var(--pink-soft);color:var(--pink-strong);border:1px dashed var(--pink)}
+    .tag-fert{background:var(--teal-soft);color:var(--teal-dark)}
+    .tag-neutral{background:var(--line);color:var(--muted)}
+    .day-log{
+      font-size:12.5px;line-height:1.55;color:var(--muted);
+      background:var(--card);border:1px solid var(--card-border);
+      border-radius:15px;padding:10px 12px;
+    }
+    .empty{
+      display:grid;gap:8px;place-items:center;text-align:center;
+      padding:28px 16px;color:var(--muted);
+    }
+    .empty.small{padding:16px 12px}
+    .empty-icon{font-size:34px;line-height:1}
+    .empty-title{font-size:17px;font-weight:850;color:var(--text)}
+    .empty-text{font-size:13px;line-height:1.55;max-width:360px}
+    .form-stack{display:grid;gap:15px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .field{display:grid;gap:6px}
+    .field > label,.field-label{
+      font-size:11px;font-weight:850;text-transform:uppercase;
+      letter-spacing:.06em;color:var(--muted);
+    }
+    .input,.select,.textarea{
+      width:100%;border:1px solid var(--line);background:var(--input-bg);
+      color:var(--text);border-radius:14px;padding:12px 13px;
+      font-size:14px;outline:none;transition:border-color .15s ease,box-shadow .15s ease;
+    }
+    .input:focus,.select:focus,.textarea:focus{
+      border-color:var(--pink);
+      box-shadow:0 0 0 4px var(--pink-soft);
+    }
+    .textarea{min-height:90px;resize:vertical;line-height:1.45}
+    .range{width:100%;accent-color:var(--pink)}
+    .range-row{display:flex;align-items:center;gap:10px}
+    .range-value{
+      min-width:26px;text-align:center;border-radius:999px;
+      padding:3px 7px;background:var(--pink-soft);color:var(--pink-strong);
+      font-size:11px;font-weight:850;
+    }
+    .chip-grid{display:flex;flex-wrap:wrap;gap:8px}
+    .chip-check input,.mood-option input{
+      position:absolute;opacity:0;width:1px;height:1px;pointer-events:none;
+    }
+    .chip-check span{
+      display:inline-flex;align-items:center;gap:6px;
+      padding:8px 11px;border-radius:999px;
+      background:var(--card);border:1px solid var(--line);
+      font-size:12px;color:var(--text);cursor:pointer;
+      transition:background .15s ease,border-color .15s ease,color .15s ease;
+    }
+    .chip-check input:checked + span{
+      background:var(--pink-soft);border-color:var(--pink);
+      color:var(--pink-strong);font-weight:800;
+    }
+    .mood-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+    .mood-option span{
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      gap:4px;min-height:72px;padding:8px 5px;border-radius:16px;
+      border:1px solid var(--line);background:var(--card);
+      cursor:pointer;font-size:9.5px;line-height:1.2;text-align:center;color:var(--muted);
+    }
+    .mood-option b{font-size:21px;line-height:1;font-weight:500}
+    .mood-option input:checked + span{
+      border-color:var(--pink);background:var(--pink-soft);
+      color:var(--pink-strong);font-weight:800;
+      box-shadow:0 0 0 3px rgba(255,111,150,.10);
+    }
+    .check-line{
+      display:flex;align-items:center;gap:9px;font-size:13px;color:var(--text);
+    }
+    .check-line input{accent-color:var(--pink);width:17px;height:17px}
+    .setting-row{
+      display:flex;align-items:center;justify-content:space-between;gap:14px;
+      padding:13px 0;border-bottom:1px solid var(--line);
+    }
+    .setting-row:last-child{border-bottom:0;padding-bottom:0}
+    .setting-row:first-child{padding-top:0}
+    .setting-text{display:grid;gap:3px}
+    .setting-title{font-size:13.5px;font-weight:750}
+    .setting-desc{font-size:11px;line-height:1.4;color:var(--muted)}
+    .switch{position:relative;display:inline-block;width:46px;height:28px;flex:0 0 auto}
+    .switch input{position:absolute;opacity:0;width:1px;height:1px}
+    .switch span{
+      position:absolute;inset:0;border-radius:999px;background:var(--line);
+      transition:background .2s ease;
+    }
+    .switch span::before{
+      content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;
+      background:#fff;box-shadow:0 2px 7px rgba(0,0,0,.22);transition:transform .2s ease;
+    }
+    .switch input:checked + span{background:linear-gradient(135deg,var(--pink),var(--lav))}
+    .switch input:checked + span::before{transform:translateX(18px)}
+    .switch input:focus-visible + span{outline:2px solid var(--lav);outline-offset:3px}
+    .settings-form .btn{margin-top:4px}
+    .data-actions{display:grid;gap:9px;margin-top:12px}
+    .about-text{font-size:12px;line-height:1.6;color:var(--muted)}
+    .about-text strong{color:var(--text)}
+    .modal-backdrop{
+      position:fixed;inset:0;z-index:100;background:var(--overlay);
+      backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
+      display:flex;align-items:flex-end;justify-content:center;
+      padding:0;animation:fadeIn .2s ease both;
+    }
+    .modal{
+      position:relative;width:min(100%,620px);max-height:92dvh;overflow:auto;
+      background:var(--card-strong);border-radius:28px 28px 0 0;
+      padding:22px 18px calc(22px + env(safe-area-inset-bottom));
+      box-shadow:0 -24px 70px rgba(0,0,0,.24);
+      animation:sheetUp .28s cubic-bezier(.22,1,.36,1) both;
+      overscroll-behavior:contain;
+    }
+    .modal-close{
+      position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;
+      display:grid;place-items:center;background:var(--pink-soft);color:var(--pink-strong);
+      z-index:2;font-size:19px;font-weight:700;line-height:1;
+    }
+    .modal-title{font-size:22px;font-weight:850;letter-spacing:-.03em;padding-right:40px}
+    .modal-sub{font-size:12.5px;line-height:1.5;color:var(--muted);margin-top:5px;padding-right:30px}
+    .modal-section{margin-top:18px}
+    .modal-section h3{font-size:15px;font-weight:850;letter-spacing:-.02em;margin-bottom:8px}
+    .modal-actions{
+      display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap;margin-top:19px;
+    }
+    .modal-actions .btn{flex:1;min-width:120px}
+    .modal-error{
+      background:var(--danger-soft);color:var(--danger);
+      border-radius:13px;padding:10px 12px;font-size:12.5px;
+      line-height:1.45;font-weight:700;
+    }
+    .toast{
+      position:fixed;left:50%;bottom:calc(98px + env(safe-area-inset-bottom));
+      transform:translate(-50%,14px);z-index:200;
+      max-width:min(90vw,430px);
+      background:rgba(43,31,56,.94);color:#fff;
+      border-radius:15px;padding:11px 15px;
+      font-size:12.5px;line-height:1.4;font-weight:700;
+      box-shadow:0 14px 38px rgba(0,0,0,.26);
+      opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;
+      text-align:center;
+    }
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    .bottom-nav{
+      position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));
+      transform:translateX(-50%);
+      width:min(calc(100% - 24px),656px);height:68px;
+      background:var(--nav-bg);border:1px solid var(--card-border);
+      border-radius:26px;box-shadow:0 16px 46px rgba(84,49,94,.18);
+      backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+      display:grid;grid-template-columns:repeat(5,1fr);align-items:center;
+      z-index:50;padding:0 5px;
+    }
+    .nav-btn{
+      height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      gap:4px;color:var(--muted);font-size:9.5px;font-weight:750;
+      transition:color .15s ease,transform .15s ease;
+    }
+    .nav-btn:hover{color:var(--pink-strong)}
+    .nav-btn:active{transform:scale(.96)}
+    .nav-btn svg{width:22px;height:22px}
+    .nav-btn.active{color:var(--pink-strong);font-weight:850}
+    .nav-btn.active .nav-icon-wrap{background:var(--pink-soft)}
+    .nav-icon-wrap{
+      width:36px;height:29px;border-radius:999px;display:grid;place-items:center;
+      transition:background .15s ease;
+    }
+    .nav-add{
+      width:58px;height:58px;border-radius:50%;
+      display:grid;place-items:center;justify-self:center;
+      background:linear-gradient(135deg,var(--pink),var(--pink-strong));
+      color:#fff;box-shadow:0 12px 30px rgba(246,78,130,.42);
+      margin-top:-25px;border:4px solid var(--bg);
+      transition:transform .15s ease,box-shadow .15s ease;
+    }
+    .nav-add:hover{transform:translateY(-2px)}
+    .nav-add:active{transform:scale(.95)}
+    .nav-add svg{width:25px;height:25px}
+    .link{
+      color:var(--pink-strong);font-weight:800;text-decoration:none;
+    }
+    .link:hover{text-decoration:underline}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes sheetUp{from{opacity:0;transform:translateY(38px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes pulseRing{0%,100%{opacity:1}50%{opacity:.65}}
+    @media (min-width:700px){
+      .modal-backdrop{align-items:center;padding:24px}
+      .modal{border-radius:28px;padding:24px}
+    }
+    @media (max-width:430px){
+      .hello{font-size:24px}
+      .page-title{font-size:26px}
+      .cycle-ring-wrap{width:212px;height:212px}
+      .ring-number{font-size:54px}
+      .stat-grid{grid-template-columns:repeat(2,1fr)}
+      .form-grid{grid-template-columns:1fr}
+      .mood-grid{grid-template-columns:repeat(3,1fr)}
+      .mood-row{grid-template-columns:repeat(5,1fr)}
+      .mood-label{font-size:8.5px}
+      .card{padding:16px}
+    }
+    @media (max-width:360px){
+      .app-shell{padding-left:12px;padding-right:12px}
+      .mood-row{grid-template-columns:repeat(5,1fr);gap:3px}
+      .mood-emoji{font-size:21px}
+      .mood-label{font-size:8px}
+      .week-day .dn{width:26px;height:26px}
+      .stat-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand"><img src="./icon.svg" alt="">Cycle</div>
-    <button id="lock" class="quiet" hidden>Закрыть дневник</button>
-  </header>
-  <main>
-    <noscript>Для локального календаря и шифрования нужен JavaScript.</noscript>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="12" r="7.6" stroke-opacity=".38"></circle>
+            <path d="M12 4.4a7.6 7.6 0 0 1 7.2 5.2"></path>
+            <path d="M12 8.3c.6-1.3 2.7-1.3 3.2.2.5 1.5-1.2 3-3.2 4.6-2-1.6-3.7-3.1-3.2-4.6.5-1.5 2.6-1.5 3.2-.2Z" fill="currentColor" stroke="none"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">Cycle</div>
+          <div class="brand-sub">твой ритм и забота</div>
+        </div>
+      </div>
+      <button class="icon-btn" data-tab="settings" aria-label="Настройки">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M4 7h16M4 17h16"></path>
+          <circle cx="9" cy="7" r="2.2" fill="var(--card-strong)"></circle>
+          <circle cx="15" cy="17" r="2.2" fill="var(--card-strong)"></circle>
+        </svg>
+      </button>
+    </header>
 
-    <section class="card gate" id="gate">
-      <p class="kicker">Личный календарь</p>
-      <h1 id="gateTitle">Твой ритм.</h1>
-      <p id="gateText" class="muted"></p>
-      <form id="entry">
-        <label>Пароль <input id="pass" type="password" required></label>
-        <label id="repeatRow">Повтори пароль <input id="repeat" type="password" autocomplete="new-password"></label>
-        <button id="enter">Открыть Cycle</button>
-      </form>
-      <small>Без аккаунта и отправки записей на сервер. Если очистить браузер, локальный дневник исчезнет. Делай резервные копии.</small>
-    </section>
+    <main id="main"></main>
 
-    <div id="shell" hidden>
-      <p id="dateWarning" class="notice" hidden></p>
+    <nav class="bottom-nav" aria-label="Основная навигация">
+      <button class="nav-btn" data-tab="today">
+        <span class="nav-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5 12 3l9 7.5"></path>
+            <path d="M5 9.5V21h14V9.5"></path>
+            <path d="M9.5 21v-6h5v6"></path>
+          </svg>
+        </span>
+        <span>Сегодня</span>
+      </button>
 
-      <section id="home" class="page">
-        <article class="card hero">
-          <p id="dateline" class="kicker"></p>
-          <h1 id="hello"></h1>
-          <div class="heroBody">
-            <div class="dial"><b id="cycleDay">—</b><small>день цикла</small></div>
-            <div><h2 id="homeTitle"></h2><p id="homeText" class="muted"></p></div>
-          </div>
-          <div class="row">
-            <button id="quickStart">＋ Начало месячных</button>
-            <button id="quickDiary" class="quiet">Как я сегодня?</button>
-          </div>
-        </article>
-        <article class="card">
-          <p class="kicker">Персональный прогноз</p>
-          <h2 id="point"></h2>
-          <p id="windowText"></p>
-          <p id="conditional" class="muted"></p>
-        </article>
-        <article id="loveCard" class="card love" hidden>
-          <p class="kicker">Маленькое напоминание ♡</p>
-          <h2>Сегодня не обязательно всё успевать.</h2>
-          <p id="loveFrom"></p>
-        </article>
-      </section>
+      <button class="nav-btn" data-tab="calendar">
+        <span class="nav-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="16" rx="3"></rect>
+            <path d="M16 3v4M8 3v4M3 10h18"></path>
+          </svg>
+        </span>
+        <span>Календарь</span>
+      </button>
 
-      <section id="cal" class="page" hidden>
-        <h1>Календарь</h1>
-        <article class="card">
-          <div class="pager">
-            <button id="prev" class="quiet" aria-label="Предыдущий месяц">‹</button>
-            <strong id="monthLabel"></strong>
-            <button id="next" class="quiet" aria-label="Следующий месяц">›</button>
-          </div>
-          <div class="week" aria-hidden="true">
-            <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
-          </div>
-          <div id="grid" class="grid"></div>
-          <p class="legend">Заливка — отмеченные месячные · пунктир — окно возможного начала, не дни кровотечения · точка — дневник.</p>
-          <label>Перейти к дате <input id="jump" type="date"></label>
-        </article>
-        <article class="card">
-          <p class="kicker">Выбранный день</p>
-          <h2 id="picked"></h2><p id="dayInfo" class="muted"></p>
-          <details id="cycleDetails">
-            <summary id="cycleSummary">Запись о месячных</summary>
-            <form id="cycleForm">
-              <div class="pair">
-                <label>Первый день <input id="start" type="date" required></label>
-                <label>Последний день кровотечения, если известен <input id="end" type="date"></label>
-              </div>
-              <label class="check"><input id="gap" type="checkbox">До этого начала есть пропуск в истории</label>
-              <small>Если были неотмеченные месячные, поставь галочку: интервал от предыдущей записи не пойдёт в расчёт.</small>
-              <div class="row">
-                <button>Сохранить запись</button>
-                <button id="dropCycle" type="button" class="danger" hidden>Удалить это начало</button>
-              </div>
-            </form>
-          </details>
-          <details id="diaryDetails">
-            <summary>Дневник самочувствия</summary>
-            <form id="diaryForm">
-              <div class="pair">
-                <label>Настроение <select id="mood"></select></label>
-                <label>Выделения <select id="flow"></select></label>
-                <label>Боль, 0–10 <input id="pain" type="number" min="0" max="10" step="1" placeholder="Не отмечено"></label>
-                <label>Сон, часов <input id="sleep" type="number" min="0" max="24" step="0.1" placeholder="Не отмечено"></label>
-              </div>
-              <fieldset><legend>Симптомы</legend><div id="symptoms" class="chips"></div></fieldset>
-              <label>Личная заметка <textarea id="note" maxlength="3000"></textarea></label>
-              <div class="row">
-                <button>Сохранить дневник</button>
-                <button id="dropDiary" type="button" class="danger" hidden>Удалить запись дня</button>
-              </div>
-            </form>
-          </details>
-        </article>
-      </section>
+      <button class="nav-add" data-action="open-diary" aria-label="Добавить запись в дневник">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M12 5v14M5 12h14"></path>
+        </svg>
+      </button>
 
-      <section id="stats" class="page" hidden>
-        <h1>Моя статистика</h1>
-        <div id="metrics" class="metrics"></div>
-        <article class="card"><h2>Длина завершённых циклов</h2><div id="bars"></div></article>
-        <article class="card">
-          <p class="kicker">Проверка прогноза</p>
-          <h2>На сколько дней ошибалась модель?</h2>
-          <p id="backtest"></p><p id="method" class="muted"></p>
-        </article>
-        <article class="card"><h2>Отметки самочувствия</h2><p id="symStats"></p></article>
-        <article class="card"><h2>История начал</h2><div id="history"></div></article>
-        <button id="print" class="quiet noPrint">Печать сводки / PDF</button>
-      </section>
+      <button class="nav-btn" data-tab="analytics">
+        <span class="nav-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 20V11M10 20V4M16 20v-8M22 20H2"></path>
+          </svg>
+        </span>
+        <span>Аналитика</span>
+      </button>
 
-      <section id="settings" class="page" hidden>
-        <h1>Мой Cycle</h1>
-        <article class="card">
-          <h2>Оформление</h2>
-          <form id="prefsForm">
-            <div class="pair">
-              <label>Как к тебе обращаться? <input id="name" maxlength="48" placeholder="Имя или прозвище"></label>
-              <label>Подпись на открытке <input id="sender" maxlength="48" placeholder="От кого"></label>
+      <button class="nav-btn" data-tab="settings">
+        <span class="nav-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M4 7h16M4 17h16"></path>
+            <circle cx="9" cy="7" r="2.2"></circle>
+            <circle cx="15" cy="17" r="2.2"></circle>
+          </svg>
+        </span>
+        <span>Настройки</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (() => {
+    "use strict";
+
+    // ============================================================
+    // Cycle — локальный трекер цикла
+    // Данные хранятся только в localStorage браузера.
+    // Здоровье/история циклов в исходный код не встроены.
+    // ============================================================
+
+    const STORAGE_KEY = "cycle_state_v1";
+    const APP_VERSION = "1.0.0";
+    const MS_DAY = 86400000;
+
+    const $ = (sel, root = document) => root.querySelector(sel);
+    const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+    function esc(value) {
+      return String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[ch]));
+    }
+
+    function pad(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function isoFromDate(d) {
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }
+
+    function parseISO(iso) {
+      const [y, m, d] = String(iso).split("-").map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function addDaysISO(iso, days) {
+      const d = parseISO(iso);
+      d.setDate(d.getDate() + days);
+      return isoFromDate(d);
+    }
+
+    function diffDays(aISO, bISO) {
+      const a = parseISO(aISO);
+      const b = parseISO(bISO);
+      const aUTC = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
+      const bUTC = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
+      return Math.round((bUTC - aUTC) / MS_DAY);
+    }
+
+    function todayISO() {
+      return isoFromDate(new Date());
+    }
+
+    function isValidISO(value) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value || ""))) return false;
+      const d = parseISO(value);
+      return !Number.isNaN(d.getTime()) && isoFromDate(d) === value;
+    }
+
+    function uid() {
+      if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return window.crypto.randomUUID();
+      }
+      return "id-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+    }
+
+    function clamp(value, min, max) {
+      return Math.min(max, Math.max(min, value));
+    }
+
+    function mean(arr) {
+      if (!arr || !arr.length) return null;
+      return arr.reduce((s, x) => s + x, 0) / arr.length;
+    }
+
+    function median(arr) {
+      if (!arr || !arr.length) return null;
+      const sorted = [...arr].sort((a, b) => a - b);
+      const mid = Math.floor(sorted.length / 2);
+      return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+    }
+
+    function std(arr) {
+      if (!arr || arr.length < 2) return 0;
+      const m = mean(arr);
+      const variance = arr.reduce((s, x) => s + Math.pow(x - m, 2), 0) / (arr.length - 1);
+      return Math.sqrt(variance);
+    }
+
+    function weightedMean(arr) {
+      if (!arr || !arr.length) return null;
+      let sum = 0;
+      let total = 0;
+      arr.forEach((x, i) => {
+        const w = i + 1;
+        sum += x * w;
+        total += w;
+      });
+      return total ? sum / total : null;
+    }
+
+    function ewma(arr, alpha = 0.4) {
+      if (!arr || !arr.length) return null;
+      let value = arr[0];
+      for (let i = 1; i < arr.length; i++) {
+        value = alpha * arr[i] + (1 - alpha) * value;
+      }
+      return value;
+    }
+
+    function trimmedMean(arr) {
+      if (!arr || !arr.length) return null;
+      if (arr.length < 4) return mean(arr);
+      const sorted = [...arr].sort((a, b) => a - b);
+      return mean(sorted.slice(1, -1));
+    }
+
+    function trendForecast(arr) {
+      if (!arr || !arr.length) return null;
+      if (arr.length < 3) return arr[arr.length - 1];
+      const n = arr.length;
+      const xs = arr.map((_, i) => i + 1);
+      const mx = mean(xs);
+      const my = mean(arr);
+      let num = 0;
+      let den = 0;
+      for (let i = 0; i < n; i++) {
+        num += (xs[i] - mx) * (arr[i] - my);
+        den += Math.pow(xs[i] - mx, 2);
+      }
+      const slope = den ? num / den : 0;
+      const next = my + slope * ((n + 1) - mx);
+      return clamp(next, 15, 75);
+    }
+
+    function fmtDate(iso, options = { day: "numeric", month: "long" }) {
+      try {
+        return new Intl.DateTimeFormat("ru-RU", options).format(parseISO(iso));
+      } catch (e) {
+        return iso;
+      }
+    }
+
+    function fmtDateLongWeekday(iso) {
+      try {
+        const text = new Intl.DateTimeFormat("ru-RU", {
+          weekday: "long", day: "numeric", month: "long"
+        }).format(parseISO(iso));
+        return text.charAt(0).toUpperCase() + text.slice(1);
+      } catch (e) {
+        return iso;
+      }
+    }
+
+    function fmtShort(iso) {
+      return fmtDate(iso, { day: "numeric", month: "short" });
+    }
+
+    function fmtMonthShort(iso) {
+      return fmtDate(iso, { month: "short" }).replace(".", "");
+    }
+
+    function fmtMonthLong(iso) {
+      return fmtDate(iso, { month: "long" });
+    }
+
+    function fmtRange(a, b) {
+      if (!a || !b) return "";
+      if (a === b) return fmtDate(a);
+      const da = parseISO(a);
+      const db = parseISO(b);
+      if (da.getFullYear() === db.getFullYear() && da.getMonth() === db.getMonth()) {
+        return `${da.getDate()}–${db.getDate()} ${fmtMonthLong(b)}`;
+      }
+      return `${fmtDate(a)} — ${fmtDate(b)}`;
+    }
+
+    function fmt1(value) {
+      const n = Number(value);
+      if (!Number.isFinite(n)) return "—";
+      return (Math.round(n * 10) / 10).toLocaleString("ru-RU", {
+        maximumFractionDigits: 1
+      });
+    }
+
+    function plural(n, forms) {
+      const abs = Math.abs(Math.trunc(Number(n) || 0));
+      const n10 = abs % 10;
+      const n100 = abs % 100;
+      if (n10 === 1 && n100 !== 11) return forms[0];
+      if (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) return forms[1];
+      return forms[2];
+    }
+
+    function daysWord(n) {
+      return plural(n, ["день", "дня", "дней"]);
+    }
+
+    function daysLabel(n) {
+      return `${Math.round(Number(n) || 0)} ${daysWord(n)}`;
+    }
+
+    function capitalize(text) {
+      if (!text) return "";
+      return text.charAt(0).toUpperCase() + text.slice(1);
+    }
+
+    function formatSleep(hours) {
+      if (typeof hours !== "number" || !Number.isFinite(hours)) return "—";
+      const totalMinutes = Math.round(hours * 60);
+      const h = Math.floor(totalMinutes / 60);
+      const m = totalMinutes % 60;
+      if (!h) return `${m} мин`;
+      return m ? `${h} ч ${m} м` : `${h} ч`;
+    }
+
+    function truncate(text, max = 80) {
+      const str = String(text || "");
+      return str.length > max ? str.slice(0, max - 1) + "…" : str;
+    }
+
+    function greetingForHour(hour) {
+      if (hour >= 5 && hour < 12) return "Доброе утро";
+      if (hour >= 12 && hour < 18) return "Добрый день";
+      if (hour >= 18 && hour < 23) return "Добрый вечер";
+      return "Доброй ночи";
+    }
+
+    function hashString(str) {
+      let h = 0;
+      for (let i = 0; i < str.length; i++) {
+        h = ((h << 5) - h + str.charCodeAt(i)) | 0;
+      }
+      return Math.abs(h);
+    }
+
+    // ============================================================
+    // Справочники
+    // ============================================================
+
+    const WEEKDAYS = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
+    const MONTHS = [
+      "Январь", "Февраль", "Март", "Апрель", "Май", "Июнь",
+      "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"
+    ];
+
+    const MOODS = [
+      { id: "loved", emoji: "😍", label: "Влюблена" },
+      { id: "happy", emoji: "😊", label: "Счастлива" },
+      { id: "calm", emoji: "😌", label: "Спокойна" },
+      { id: "neutral", emoji: "😐", label: "Обычно" },
+      { id: "tired", emoji: "😴", label: "Устала" },
+      { id: "sad", emoji: "😢", label: "Грустно" },
+      { id: "irritable", emoji: "😤", label: "Раздражена" },
+      { id: "sensitive", emoji: "🥺", label: "Чувствительна" },
+      { id: "anxious", emoji: "😰", label: "Тревожно" },
+      { id: "angry", emoji: "😡", label: "Злюсь" },
+      { id: "stressed", emoji: "🤯", label: "Стресс" }
+    ];
+
+    const MOOD_MAP = Object.fromEntries(MOODS.map(m => [m.id, m]));
+
+    const SYMPTOMS = [
+      { id: "cramps", emoji: "🌀", label: "Спазмы" },
+      { id: "lower_pain", emoji: "💢", label: "Боль внизу живота" },
+      { id: "back_pain", emoji: "🦴", label: "Боль в пояснице" },
+      { id: "headache", emoji: "🤕", label: "Головная боль" },
+      { id: "breast_tenderness", emoji: "💗", label: "Чувствительность груди" },
+      { id: "bloating", emoji: "🎈", label: "Вздутие" },
+      { id: "nausea", emoji: "🤢", label: "Тошнота" },
+      { id: "fatigue", emoji: "😮‍💨", label: "Усталость" },
+      { id: "dizziness", emoji: "💫", label: "Головокружение" },
+      { id: "acne", emoji: "✨", label: "Акне" },
+      { id: "swelling", emoji: "💧", label: "Отёчность" },
+      { id: "appetite_up", emoji: "🍫", label: "Повышенный аппетит" },
+      { id: "appetite_down", emoji: "🍃", label: "Сниженный аппетит" },
+      { id: "insomnia", emoji: "🌙", label: "Бессонница" },
+      { id: "drowsiness", emoji: "😴", label: "Сонливость" },
+      { id: "irritability", emoji: "😤", label: "Раздражительность" }
+    ];
+
+    const SYMPTOM_MAP = Object.fromEntries(SYMPTOMS.map(s => [s.id, s]));
+
+    const FLOW_OPTIONS = [
+      ["", "Не отмечала"],
+      ["spotting", "Мажущие выделения"],
+      ["light", "Слабые"],
+      ["medium", "Умеренные"],
+      ["heavy", "Обильные"],
+      ["very_heavy", "Очень обильные"]
+    ];
+
+    const DISCHARGE_OPTIONS = [
+      ["", "Не отмечала"],
+      ["none", "Нет"],
+      ["creamy", "Сливочные"],
+      ["watery", "Водянистые"],
+      ["egg_white", "Как яичный белок"],
+      ["sticky", "Липкие"],
+      ["unusual", "Необычные"]
+    ];
+
+    const OVULATION_TEST_OPTIONS = [
+      ["", "Не делала"],
+      ["negative", "Отрицательный"],
+      ["positive", "Положительный"],
+      ["unclear", "Непонятный"]
+    ];
+
+    const PREGNANCY_TEST_OPTIONS = [
+      ["", "Не делала"],
+      ["negative", "Отрицательный"],
+      ["positive", "Положительный"],
+      ["unclear", "Непонятный"]
+    ];
+
+    const ENERGY_OPTIONS = [
+      ["", "Не отмечала"],
+      ["1", "1 — очень низкая"],
+      ["2", "2 — низкая"],
+      ["3", "3 — средняя"],
+      ["4", "4 — хорошая"],
+      ["5", "5 — отличная"]
+    ];
+
+    const CONF_LABEL = {
+      high: "высокая",
+      medium: "средняя",
+      low: "низкая",
+      very_low: "очень низкая"
+    };
+
+    const LOVE_MESSAGES = {
+      period: [
+        "Сегодня можно немного больше отдыхать, укутаться в плед и не требовать от себя слишком многого.",
+        "Пусть этот день будет мягким. Тёплый чай, любимый сериал и никакой спешки.",
+        "Ты не обязана сегодня всё успевать. Позаботься о себе — это важнее.",
+        "Обнимаю тебя крепко. Если хочется просто полежать — значит, так и нужно."
+      ],
+      pain: [
+        "Если болит живот, не геройствуй. Тепло, отдых и любимая поза — сегодня можно.",
+        "Тебе необязательно быть сильной каждую минуту. Побудь в своём темпе.",
+        "Пусть боль поскорее отступит. Я рядом, даже если просто держу тебя за руку."
+      ],
+      sad: [
+        "Даже если сегодня не самый лучший день, помни: ты очень любима.",
+        "Ты можешь грустить. Я не буду торопить тебя становиться весёлой.",
+        "Пусть за этим облачным днём обязательно будет солнечный. А пока — я рядом."
+      ],
+      good: [
+        "Надеюсь, сегодня у тебя будет прекрасный день, моя любимая.",
+        "Твоя улыбка делает этот мир заметно добрее.",
+        "Если сегодня хорошее настроение — пусть оно побудет с тобой подольше."
+      ],
+      default: [
+        "Ты самая прекрасная девочка на свете. Не забывай отдыхать и заботиться о себе.",
+        "Пусть сегодня найдётся хотя бы пять минут только для тебя.",
+        "Ты намного сильнее, чем иногда кажется. И намного любимее, чем ты думаешь.",
+        "Маленькое напоминание: ты — моё самое любимое чудо."
+      ]
+    };
+
+    // ============================================================
+    // Модели прогнозирования
+    // ============================================================
+
+    const MODELS = [
+      { id: "mean", name: "Среднее за всё время", minObs: 2, fn: arr => mean(arr) },
+      { id: "median", name: "Медиана", minObs: 3, fn: arr => median(arr) },
+      { id: "recent3", name: "Последние 3 цикла", minObs: 3, fn: arr => mean(arr.slice(-3)) },
+      { id: "weighted", name: "Взвешенное по свежести", minObs: 2, fn: arr => weightedMean(arr) },
+      { id: "ewma", name: "Адаптивное сглаживание", minObs: 2, fn: arr => ewma(arr, 0.4) },
+      { id: "trend", name: "Тренд", minObs: 4, fn: arr => trendForecast(arr) },
+      { id: "trimmed", name: "Устойчивое среднее", minObs: 4, fn: arr => trimmedMean(arr.slice(-6)) }
+    ];
+
+    function modelPrediction(model, history) {
+      if (!history || history.length < model.minObs) return null;
+      let value;
+      try {
+        value = model.fn(history);
+      } catch (e) {
+        return null;
+      }
+      if (!Number.isFinite(value)) return null;
+      return clamp(value, 15, 75);
+    }
+
+    function combineModels(history, weights) {
+      const active = [];
+      for (const model of MODELS) {
+        const prediction = modelPrediction(model, history);
+        if (prediction != null) {
+          active.push({
+            id: model.id,
+            name: model.name,
+            prediction,
+            weight: weights[model.id] || 1
+          });
+        }
+      }
+
+      if (!active.length) {
+        return {
+          value: mean(history),
+          spread: history && history.length > 1 ? std(history) : 0,
+          active: []
+        };
+      }
+
+      const weightSum = active.reduce((sum, item) => sum + item.weight, 0);
+      const denominator = weightSum || active.length;
+      const value = active.reduce((sum, item) => sum + item.weight * item.prediction, 0) / denominator;
+      const spread = Math.sqrt(
+        active.reduce((sum, item) => sum + item.weight * Math.pow(item.prediction - value, 2), 0) / denominator
+      );
+
+      return {
+        value,
+        spread,
+        active: active.map(item => ({
+          ...item,
+          share: item.weight / denominator
+        }))
+      };
+    }
+
+    function computeBacktests(lens) {
+      const result = {};
+      for (const model of MODELS) {
+        result[model.id] = { errors: [], n: 0, mae: null };
+      }
+
+      for (let i = 2; i < lens.length; i++) {
+        const history = lens.slice(0, i);
+        for (const model of MODELS) {
+          const prediction = modelPrediction(model, history);
+          if (prediction != null) {
+            result[model.id].errors.push(Math.abs(prediction - lens[i]));
+          }
+        }
+      }
+
+      for (const model of MODELS) {
+        const errors = result[model.id].errors;
+        result[model.id].n = errors.length;
+        result[model.id].mae = errors.length ? mean(errors) : null;
+        delete result[model.id].errors;
+      }
+
+      return result;
+    }
+
+    function computeWeights(backtests) {
+      const raw = {};
+      let total = 0;
+
+      for (const model of MODELS) {
+        const bt = backtests[model.id];
+        let value;
+        if (bt && bt.n > 0 && bt.mae != null) {
+          const confidence = bt.n / (bt.n + 2);
+          value = Math.exp(-bt.mae / 9) * confidence + 0.03;
+        } else {
+          value = 0.03;
+        }
+        raw[model.id] = value;
+        total += value;
+      }
+
+      const uniform = 1 / MODELS.length;
+      const weights = {};
+
+      for (const model of MODELS) {
+        const normalized = total ? raw[model.id] / total : uniform;
+        // Не позволяем одной модели полностью захватить прогноз.
+        weights[model.id] = 0.7 * normalized + 0.3 * uniform;
+      }
+
+      return weights;
+    }
+
+    function computeStats(lens) {
+      if (!lens || !lens.length) return null;
+      const sorted = [...lens].sort((a, b) => a - b);
+      return {
+        n: lens.length,
+        mean: mean(lens),
+        median: median(lens),
+        min: sorted[0],
+        max: sorted[sorted.length - 1],
+        std: std(lens),
+        range: sorted[sorted.length - 1] - sorted[0],
+        last3: mean(lens.slice(-3)),
+        last5: mean(lens.slice(-5))
+      };
+    }
+
+    // ============================================================
+    // Состояние
+    // ============================================================
+
+    function createDefaultState() {
+      return {
+        version: 1,
+        user: {
+          name: "Мария",
+          partner: "Давид",
+          relationshipStart: ""
+        },
+        periods: [],
+        daily: {},
+        settings: {
+          theme: "system",
+          showFertility: true,
+          romantic: true
+        }
+      };
+    }
+
+    function normalizeState(raw) {
+      const base = createDefaultState();
+      const source = raw && typeof raw === "object" ? raw : {};
+
+      const out = createDefaultState();
+      out.version = 1;
+
+      out.user = {
+        ...base.user,
+        ...(source.user && typeof source.user === "object" ? source.user : {})
+      };
+      out.user.name = String(out.user.name == null ? "" : out.user.name);
+      out.user.partner = String(out.user.partner == null ? "" : out.user.partner);
+      out.user.relationshipStart = isValidISO(out.user.relationshipStart)
+        ? out.user.relationshipStart
+        : "";
+
+      const rawPeriods = Array.isArray(source.periods) ? source.periods : [];
+      const byStart = new Map();
+
+      for (const item of rawPeriods) {
+        if (!item || !isValidISO(item.start)) continue;
+        const start = item.start;
+        let end = item.end && isValidISO(item.end) && item.end >= start ? item.end : null;
+        byStart.set(start, {
+          id: typeof item.id === "string" && item.id ? item.id : uid(),
+          start,
+          end
+        });
+      }
+
+      out.periods = [...byStart.values()].sort((a, b) => a.start.localeCompare(b.start));
+
+      out.daily = source.daily && typeof source.daily === "object" ? source.daily : {};
+
+      out.settings = {
+        ...base.settings,
+        ...(source.settings && typeof source.settings === "object" ? source.settings : {})
+      };
+      out.settings.theme = ["system", "light", "dark"].includes(out.settings.theme)
+        ? out.settings.theme
+        : "system";
+      out.settings.showFertility = !!out.settings.showFertility;
+      out.settings.romantic = !!out.settings.romantic;
+
+      return out;
+    }
+
+    let state = null;
+    let predictionCache = null;
+    let deferredInstallPrompt = null;
+
+    const ui = {
+      tab: "today",
+      calendarMonth: new Date(new Date().getFullYear(), new Date().getMonth(), 1),
+      selectedDate: todayISO()
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        return normalizeState(JSON.parse(raw));
+      } catch (e) {
+        console.warn("Cycle: не удалось загрузить состояние", e);
+        return createDefaultState();
+      }
+    }
+
+    function persist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("Cycle: не удалось сохранить состояние", e);
+        toast("Не удалось сохранить изменения. Проверь память браузера.");
+      }
+    }
+
+    function invalidatePrediction() {
+      predictionCache = null;
+    }
+
+    // ============================================================
+    // Периоды и циклы
+    // ============================================================
+
+    function sortPeriods(periods = state.periods) {
+      return [...periods].sort((a, b) => a.start.localeCompare(b.start));
+    }
+
+    function periodContains(period, iso) {
+      if (!period || !period.start) return false;
+      const end = period.end || todayISO();
+      return iso >= period.start && iso <= end;
+    }
+
+    function findPeriodOn(iso) {
+      return sortPeriods().find(period => periodContains(period, iso)) || null;
+    }
+
+    function isActualPeriodDate(iso) {
+      return !!findPeriodOn(iso);
+    }
+
+    function getOpenPeriod() {
+      const today = todayISO();
+      const open = sortPeriods().filter(p => p.end === null && p.start <= today);
+      return open.length ? open[open.length - 1] : null;
+    }
+
+    function getPeriodDurations() {
+      const durations = [];
+      for (const p of state.periods) {
+        if (!p.end) continue;
+        const duration = diffDays(p.start, p.end) + 1;
+        if (duration >= 1 && duration <= 30) {
+          durations.push(duration);
+        }
+      }
+      return durations;
+    }
+
+    function getAveragePeriodDurationRaw() {
+      const durations = getPeriodDurations();
+      return durations.length ? mean(durations) : 5;
+    }
+
+    function getAveragePeriodDuration() {
+      return Math.max(1, Math.round(getAveragePeriodDurationRaw()));
+    }
+
+    function getCycleLens(periods = state.periods) {
+      const today = todayISO();
+      const starts = sortPeriods(periods)
+        .map(p => p.start)
+        .filter(start => start <= today);
+
+      const lens = [];
+      for (let i = 1; i < starts.length; i++) {
+        const d = diffDays(starts[i - 1], starts[i]);
+        if (d > 0) lens.push(d);
+      }
+      return lens;
+    }
+
+    function getCycleHistory() {
+      const today = todayISO();
+      const periods = sortPeriods().filter(p => p.start <= today);
+      const history = [];
+
+      for (let i = 0; i < periods.length; i++) {
+        const p = periods[i];
+        const next = periods[i + 1];
+
+        if (next) {
+          const length = diffDays(p.start, next.start);
+          if (length > 0) {
+            history.push({
+              start: p.start,
+              end: addDaysISO(next.start, -1),
+              length,
+              period: p,
+              nextStart: next.start,
+              current: false
+            });
+          }
+        } else {
+          const dayCount = diffDays(p.start, today) + 1;
+          history.push({
+            start: p.start,
+            end: today,
+            length: dayCount,
+            period: p,
+            nextStart: null,
+            current: true
+          });
+        }
+      }
+
+      return history;
+    }
+
+    function repairOpenPeriods() {
+      const today = todayISO();
+      const avg = getAveragePeriodDuration();
+      let repaired = 0;
+
+      for (const p of state.periods) {
+        if (p.end !== null) continue;
+        const limit = addDaysISO(p.start, 9); // больше 10 дней подряд — подозрительно
+        if (today > limit) {
+          const days = Math.max(2, Math.min(9, avg));
+          p.end = addDaysISO(p.start, days - 1);
+          repaired++;
+        }
+      }
+
+      if (repaired) {
+        state.periods.sort((a, b) => a.start.localeCompare(b.start));
+      }
+      return repaired;
+    }
+
+    function normalizePeriodsForOpen() {
+      state.periods.sort((a, b) => a.start.localeCompare(b.start));
+      const sorted = sortPeriods();
+      if (!sorted.length) return;
+
+      const latest = sorted[sorted.length - 1];
+      const avg = getAveragePeriodDuration();
+
+      for (const p of sorted) {
+        if (p.end !== null) continue;
+        if (p.id === latest.id) continue;
+
+        let close = addDaysISO(p.start, Math.max(1, avg - 1));
+        if (close >= latest.start) close = addDaysISO(latest.start, -1);
+        if (close < p.start) close = p.start;
+        p.end = close;
+      }
+
+      state.periods.sort((a, b) => a.start.localeCompare(b.start));
+    }
+
+    function mergePeriods(first, second) {
+      const map = new Map();
+      for (const p of [...first, ...second]) {
+        if (!p || !isValidISO(p.start)) continue;
+        if (!map.has(p.start)) {
+          map.set(p.start, {
+            id: p.id || uid(),
+            start: p.start,
+            end: p.end && isValidISO(p.end) && p.end >= p.start ? p.end : null
+          });
+        }
+      }
+      return [...map.values()].sort((a, b) => a.start.localeCompare(b.start));
+    }
+
+    // ============================================================
+    // Прогнозирование
+    // ============================================================
+
+    function computePrediction(periods, todayIso) {
+      const today = todayIso || todayISO();
+      const sorted = sortPeriods(periods).filter(p => p.start <= today);
+
+      if (!sorted.length) {
+        return {
+          available: false,
+          reason: "no_periods",
+          future: []
+        };
+      }
+
+      const lastStart = sorted[sorted.length - 1].start;
+      const elapsed = Math.max(0, diffDays(lastStart, today));
+      const currentDay = elapsed + 1;
+
+      const lens = [];
+      for (let i = 1; i < sorted.length; i++) {
+        const d = diffDays(sorted[i - 1].start, sorted[i].start);
+        if (d > 0) lens.push(d);
+      }
+
+      if (!lens.length) {
+        return {
+          available: false,
+          reason: "not_enough",
+          lastStart,
+          elapsed,
+          currentDay,
+          future: []
+        };
+      }
+
+      const backtests = computeBacktests(lens);
+      const weights = computeWeights(backtests);
+      const baseComb = combineModels(lens, weights);
+
+      let baseLength = baseComb.value;
+      if (!Number.isFinite(baseLength)) {
+        baseLength = lens[lens.length - 1];
+      }
+
+      const eligible = lens.filter(length => length >= elapsed);
+
+      let usedConditional = false;
+      let noEvidence = false;
+      let usedHist = lens;
+      let finalComb = baseComb;
+      let finalLength = baseLength;
+
+      // Если цикл уже прошёл больше, чем часть прошлых циклов,
+      // отбрасываем заведомо неподходящие короткие циклы.
+      if (elapsed > 0 && eligible.length < lens.length) {
+        if (eligible.length === 0) {
+          noEvidence = true;
+          const spread = Math.max(4, std(lens) || 0);
+          finalLength = elapsed + Math.max(1, Math.round(spread / 3));
+        } else if (eligible.length === 1) {
+          usedConditional = true;
+          usedHist = eligible;
+          finalComb = { value: eligible[0], spread: 0, active: [] };
+          finalLength = eligible[0];
+        } else {
+          usedConditional = true;
+          usedHist = eligible;
+          finalComb = combineModels(eligible, weights);
+          finalLength = finalComb.value;
+          if (!Number.isFinite(finalLength)) finalLength = mean(eligible);
+        }
+      }
+
+      finalLength = Math.max(finalLength, elapsed);
+      const centralLength = Math.max(elapsed, Math.round(finalLength));
+      const predictedStart = addDaysISO(lastStart, centralLength);
+
+      let weightSum = 0;
+      let maeSum = 0;
+      for (const model of MODELS) {
+        const bt = backtests[model.id];
+        if (bt && bt.mae != null && weights[model.id]) {
+          weightSum += weights[model.id];
+          maeSum += weights[model.id] * bt.mae;
+        }
+      }
+      const weightedMae = weightSum ? maeSum / weightSum : Math.max(3, std(lens) || 5);
+
+      const sample = usedConditional && eligible.length >= 2 ? eligible : lens;
+      const sampleStd = sample.length >= 2 ? std(sample) : Math.max(2, std(lens) || 0);
+      const histStd = Math.max(2, std(lens) || 0);
+      const modelSpread = finalComb.spread || 0;
+
+      let sigma = Math.sqrt(
+        Math.pow(Math.max(2, sampleStd), 2) * 0.45 +
+        Math.pow(Math.max(2, weightedMae), 2) * 0.45 +
+        modelSpread * modelSpread
+      );
+
+      let rangeDays = Math.round(sigma * 1.15);
+      if (usedConditional && eligible.length < 3) rangeDays += 2;
+      if (noEvidence) rangeDays = Math.max(rangeDays, Math.round(Math.max(5, histStd) * 1.5));
+      rangeDays = clamp(rangeDays || 2, 2, 18);
+
+      const lowerLength = Math.max(elapsed, centralLength - rangeDays);
+      const upperLength = Math.max(centralLength, centralLength + rangeDays);
+
+      const rangeStart = addDaysISO(lastStart, lowerLength);
+      const rangeEnd = addDaysISO(lastStart, upperLength);
+
+      let confidence = "low";
+      if (noEvidence) {
+        confidence = "very_low";
+      } else if (lens.length < 3) {
+        confidence = "low";
+      } else if (
+        lens.length >= 7 &&
+        weightedMae <= 3 &&
+        histStd <= 6 &&
+        !(usedConditional && eligible.length < 3)
+      ) {
+        confidence = "high";
+      } else if (
+        lens.length >= 4 &&
+        weightedMae <= 5.5 &&
+        histStd <= 10 &&
+        (!usedConditional || eligible.length >= 2)
+      ) {
+        confidence = "medium";
+      }
+
+      let note = "";
+      if (noEvidence) {
+        note = "Цикл длиннее всех прошлых наблюдений — точный срок неизвестен, показан очень широкий ориентир.";
+      } else if (usedConditional) {
+        note = `Учтено, что текущий цикл уже прошёл ${elapsed} ${daysWord(elapsed)}. Прогноз опирается на похожие по длине прошлые циклы.`;
+        if (eligible.length === 1) {
+          note += " Похожий цикл пока один, поэтому уверенность низкая.";
+        }
+      } else if (lens.length < 3) {
+        note = "Данных пока мало — это предварительная оценка.";
+      } else if (histStd > 8) {
+        note = "Циклы заметно различаются, поэтому показан диапазон, а не одна дата.";
+      } else {
+        note = "Модель обучена на твоей истории и пересчитывается после каждого нового цикла.";
+      }
+
+      const shareMap = new Map();
+      if (!noEvidence) {
+        for (const item of finalComb.active || []) {
+          shareMap.set(item.id, item.share);
+        }
+      }
+
+      const models = MODELS.map(model => {
+        const bt = backtests[model.id] || {};
+        const prediction = modelPrediction(model, usedHist);
+        return {
+          id: model.id,
+          name: model.name,
+          prediction,
+          mae: bt.mae == null ? null : bt.mae,
+          n: bt.n || 0,
+          share: shareMap.get(model.id) || 0,
+          active: shareMap.has(model.id),
+          weight: weights[model.id] || 0
+        };
+      });
+
+      const avgPeriod = Math.max(1, getAveragePeriodDuration());
+      const futureLength = Math.max(
+        12,
+        Math.round(Number.isFinite(baseLength) ? baseLength : (lens[lens.length - 1] || 28))
+      );
+
+      const future = [];
+      for (let i = 0; i < 3; i++) {
+        const start = i === 0
+          ? predictedStart
+          : addDaysISO(future[i - 1].start, futureLength);
+        future.push({
+          start,
+          end: addDaysISO(start, Math.max(1, avgPeriod) - 1),
+          ovulation: addDaysISO(start, -14),
+          fertileStart: addDaysISO(start, -19),
+          fertileEnd: addDaysISO(start, -13)
+        });
+      }
+
+      return {
+        available: true,
+        lastStart,
+        elapsed,
+        currentDay,
+        centralLength,
+        predictedStart,
+        rangeStart,
+        rangeEnd,
+        rangeDays,
+        confidence,
+        note,
+        usedConditional,
+        noEvidence,
+        eligibleCount: eligible.length,
+        unconditionalLength: baseLength,
+        weightedMae,
+        models,
+        future,
+        daysUntilStart: diffDays(today, predictedStart)
+      };
+    }
+
+    function getPrediction() {
+      const today = todayISO();
+      if (!predictionCache || predictionCache._today !== today) {
+        predictionCache = computePrediction(state.periods, today);
+        predictionCache._today = today;
+      }
+      return predictionCache;
+    }
+
+    // ============================================================
+    // Прогнозные диапазоны в календаре
+    // ============================================================
+
+    function getForecastItem(iso, pred) {
+      if (!pred || !pred.available || !pred.future) return null;
+      return pred.future.find(item => iso >= item.start && iso <= item.end) || null;
+    }
+
+    function isPredictedPeriodDate(iso, pred) {
+      if (iso < todayISO()) return false;
+      return !!getForecastItem(iso, pred);
+    }
+
+    function getFertilityStatus(iso, pred) {
+      if (!state.settings.showFertility || iso < todayISO() || !pred || !pred.available) {
+        return null;
+      }
+
+      for (const item of pred.future) {
+        if (iso === item.ovulation) return "ovulation";
+        if (iso >= item.fertileStart && iso <= item.fertileEnd) return "fertile";
+      }
+      return null;
+    }
+
+    function isFertileDate(iso, pred) {
+      const status = getFertilityStatus(iso, pred);
+      return status === "fertile" || status === "ovulation";
+    }
+
+    function phaseText(pred, todayPeriod) {
+      if (todayPeriod) return "Месячные идут";
+      if (!pred || !pred.available) return "Нужно ещё немного данных";
+
+      const today = todayISO();
+      const daysTo = diffDays(today, pred.predictedStart);
+
+      if (daysTo === 0) return "Ожидаются сегодня";
+      if (daysTo > 0 && daysTo <= 7) {
+        return `До прогноза ${daysTo} ${daysWord(daysTo)}`;
+      }
+      if (state.settings.showFertility && isFertileDate(today, pred)) {
+        return "Возможное фертильное окно";
+      }
+      if (pred.usedConditional && pred.elapsed > pred.unconditionalLength) {
+        return "Цикл длиннее обычного";
+      }
+      if (daysTo < 0) return "Ожидаются месячные";
+      return "Цикл продолжается";
+    }
+
+    // ============================================================
+    // Дневник
+    // ============================================================
+
+    function isEmptyEntry(entry) {
+      if (!entry) return true;
+      const hasMood = !!entry.mood;
+      const hasSymptoms = Array.isArray(entry.symptoms) && entry.symptoms.length > 0;
+      const hasText = !!(entry.notes || entry.meds);
+      const hasFlow = !!entry.flow;
+      const hasDischarge = !!entry.discharge;
+      const hasOvulationTest = !!entry.ovulationTest;
+      const hasPregnancyTest = !!entry.pregnancyTest;
+      const hasIntimacy = !!entry.intimacy;
+      const hasSleep = typeof entry.sleep === "number" && Number.isFinite(entry.sleep);
+      const hasWater = typeof entry.water === "number" && Number.isFinite(entry.water);
+      const hasWeight = typeof entry.weight === "number" && Number.isFinite(entry.weight);
+      const hasBt = typeof entry.bt === "number" && Number.isFinite(entry.bt);
+      const hasEnergy = entry.energy != null && Number.isFinite(Number(entry.energy));
+      const hasPain = typeof entry.pain === "number" && entry.pain > 0;
+      const hasStress = typeof entry.stress === "number" && entry.stress > 0;
+
+      return !(
+        hasMood || hasSymptoms || hasText || hasFlow || hasDischarge ||
+        hasOvulationTest || hasPregnancyTest || hasIntimacy ||
+        hasSleep || hasWater || hasWeight || hasBt || hasEnergy ||
+        hasPain || hasStress
+      );
+    }
+
+    function numOrNull(value) {
+      if (value === "" || value == null) return null;
+      const n = Number(value);
+      return Number.isFinite(n) ? n : null;
+    }
+
+    function options(list, selected) {
+      return list.map(([value, label]) =>
+        `<option value="${esc(value)}" ${String(selected == null ? "" : selected) === String(value) ? "selected" : ""}>${esc(label)}</option>`
+      ).join("");
+    }
+
+    function dailyEntrySummary(entry) {
+      if (!entry) return [];
+      const parts = [];
+
+      if (entry.mood && MOOD_MAP[entry.mood]) {
+        parts.push(`${MOOD_MAP[entry.mood].emoji} ${MOOD_MAP[entry.mood].label}`);
+      }
+
+      if (Array.isArray(entry.symptoms) && entry.symptoms.length) {
+        const labels = entry.symptoms.slice(0, 3)
+          .map(id => (SYMPTOM_MAP[id] ? SYMPTOM_MAP[id].label : id));
+        let text = labels.join(", ");
+        if (entry.symptoms.length > 3) text += ` +${entry.symptoms.length - 3}`;
+        parts.push(text);
+      }
+
+      if (typeof entry.pain === "number" && entry.pain > 0) {
+        parts.push(`боль ${entry.pain}/10`);
+      }
+
+      if (typeof entry.sleep === "number") {
+        parts.push(`сон ${formatSleep(entry.sleep)}`);
+      }
+
+      if (entry.flow) {
+        const flow = FLOW_OPTIONS.find(([value]) => value === entry.flow);
+        if (flow) parts.push(`выделения: ${flow[1].toLowerCase()}`);
+      }
+
+      if (entry.notes) {
+        parts.push(`«${truncate(entry.notes, 70)}»`);
+      }
+
+      return parts;
+    }
+
+    function getDailyStats() {
+      const today = todayISO();
+      const entries = Object.entries(state.daily)
+        .filter(([date, entry]) => date <= today && entry && Object.keys(entry).length > 0);
+
+      const sleepValues = entries
+        .map(([, entry]) => entry.sleep)
+        .filter(value => typeof value === "number" && Number.isFinite(value));
+
+      const moodCounts = {};
+      const symptomCounts = {};
+
+      for (const [, entry] of entries) {
+        if (entry.mood) {
+          moodCounts[entry.mood] = (moodCounts[entry.mood] || 0) + 1;
+        }
+        if (Array.isArray(entry.symptoms)) {
+          for (const id of entry.symptoms) {
+            symptomCounts[id] = (symptomCounts[id] || 0) + 1;
+          }
+        }
+      }
+
+      const topEntry = counts => {
+        let best = null;
+        for (const [key, count] of Object.entries(counts)) {
+          if (!best || count > best.count) best = { key, count };
+        }
+        return best;
+      };
+
+      const topMoodRaw = topEntry(moodCounts);
+      const topSymptomRaw = topEntry(symptomCounts);
+
+      return {
+        count: entries.length,
+        avgSleep: sleepValues.length ? mean(sleepValues) : null,
+        topMood: topMoodRaw
+          ? { ...(MOOD_MAP[topMoodRaw.key] || { id: topMoodRaw.key, emoji: "•", label: topMoodRaw.key }), count: topMoodRaw.count }
+          : null,
+        topSymptom: topSymptomRaw
+          ? { ...(SYMPTOM_MAP[topSymptomRaw.key] || { id: topSymptomRaw.key, label: topSymptomRaw.key }), count: topSymptomRaw.count }
+          : null
+      };
+    }
+
+    function premenstrualInsights() {
+      const today = todayISO();
+      const starts = sortPeriods()
+        .map(p => p.start)
+        .filter(start => start <= today);
+
+      const totalSymptoms = {};
+      const preSymptoms = {};
+      const totalMoods = {};
+      const preMoods = {};
+
+      for (const [date, entry] of Object.entries(state.daily || {})) {
+        if (!isValidISO(date) || date > today || !entry || isEmptyEntry(entry)) continue;
+        if (isActualPeriodDate(date)) continue;
+
+        const inPre = starts.some(start => {
+          const delta = diffDays(date, start);
+          return delta >= 1 && delta <= 5;
+        });
+
+        if (Array.isArray(entry.symptoms)) {
+          for (const id of entry.symptoms) {
+            if (!SYMPTOM_MAP[id]) continue;
+            totalSymptoms[id] = (totalSymptoms[id] || 0) + 1;
+            if (inPre) preSymptoms[id] = (preSymptoms[id] || 0) + 1;
+          }
+        }
+        if (entry.mood && MOOD_MAP[entry.mood]) {
+          totalMoods[entry.mood] = (totalMoods[entry.mood] || 0) + 1;
+          if (inPre) preMoods[entry.mood] = (preMoods[entry.mood] || 0) + 1;
+        }
+      }
+
+      const usable = Object.entries(state.daily || {}).filter(([date, entry]) =>
+        isValidISO(date) && date <= today && entry && !isEmptyEntry(entry) && !isActualPeriodDate(date));
+      const totalDays = usable.length;
+      const preDays = usable.filter(([date]) => starts.some(start => {
+        const delta = diffDays(date, start);
+        return delta >= 1 && delta <= 5;
+      })).length;
+
+      const insights = [];
+      if (preDays < 3 || !totalDays) return insights;
+
+      const rank = (total, pre, isSymptom) => Object.keys(pre)
+        .map(key => {
+          const preCount = pre[key] || 0;
+          const totalCount = total[key] || 0;
+          const preRate = preCount / preDays;
+          const restRate = Math.max(0, totalCount - preCount) / Math.max(1, totalDays - preDays);
+          return { key, preCount, preRate, restRate };
+        })
+        .filter(item =>
+          item.preCount >= 2 &&
+          item.preRate >= 0.34 &&
+          item.preRate >= item.restRate * 1.35 &&
+          item.preRate - item.restRate >= 0.15)
+        .sort((a, b) => (b.preRate - b.restRate) - (a.preRate - a.restRate))
+        .slice(0, isSymptom ? 2 : 1)
+        .map(item => {
+          const label = isSymptom
+            ? (SYMPTOM_MAP[item.key] ? SYMPTOM_MAP[item.key].label : item.key)
+            : (MOOD_MAP[item.key] ? MOOD_MAP[item.key].label : item.key);
+          const p1 = Math.round(item.preRate * 100);
+          const p2 = Math.round(item.restRate * 100);
+          return `${isSymptom ? "Симптом" : "Настроение"} «${label}» чаще отмечается накануне месячных: в ${p1}% дней за 5 дней до начала против ${p2}% в остальные дни.`;
+        });
+
+      insights.push(...rank(totalSymptoms, preSymptoms, true));
+      insights.push(...rank(totalMoods, preMoods, false));
+      return insights;
+    }
+
+    // ============================================================
+    // Интерфейс: вспомогательные функции
+    // ============================================================
+
+    const modalRoot = $("#modal-root");
+    const mainEl = $("#main");
+    const modalStack = [];
+
+    function toast(message) {
+      const el = $("#toast");
+      if (!el) return;
+      el.textContent = message;
+      el.classList.add("show");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => el.classList.remove("show"), 3000);
+    }
+
+    function applyTheme() {
+      const theme = state && state.settings ? state.settings.theme : "system";
+      document.documentElement.dataset.theme = theme;
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        let dark = theme === "dark";
+        if (theme === "system" && window.matchMedia) {
+          try { dark = window.matchMedia("(prefers-color-scheme: dark)").matches; } catch (e) {}
+        }
+        meta.setAttribute("content", dark ? "#17131E" : "#FF7FA4");
+      }
+    }
+
+    function openModal(html, opts = {}) {
+      const layer = document.createElement("div");
+      layer.className = "modal-backdrop";
+      layer.innerHTML = html;
+      modalRoot.appendChild(layer);
+      modalStack.push({
+        el: layer,
+        onClose: typeof opts.onClose === "function" ? opts.onClose : null
+      });
+      document.body.classList.add("modal-open");
+      if (opts.focus) {
+        const target = layer.querySelector(opts.focus);
+        if (target && typeof target.focus === "function") {
+          try { target.focus({ preventScroll: true }); } catch (e) { target.focus(); }
+        }
+      }
+    }
+
+    function closeModal() {
+      const layer = modalStack.pop();
+      if (!layer) return;
+      if (layer.el && layer.el.parentNode) layer.el.parentNode.removeChild(layer.el);
+      if (!modalStack.length) document.body.classList.remove("modal-open");
+      if (layer.onClose) layer.onClose();
+    }
+
+    modalRoot.addEventListener("click", e => {
+      const layer = modalStack[modalStack.length - 1];
+      if (!layer) return;
+      if (e.target === layer.el ||
+          e.target.classList.contains("modal-backdrop") ||
+          e.target.closest("[data-modal-close]")) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && modalStack.length) closeModal();
+    });
+
+    function confirmDialog(opts) {
+      return new Promise(resolve => {
+        let settled = false;
+        const finish = value => {
+          if (settled) return;
+          settled = true;
+          resolve(value);
+        };
+        openModal(`
+          <div class="modal" role="dialog" aria-modal="true" aria-label="${esc(opts.title || "Подтверждение")}">
+            <h2 class="modal-title">${esc(opts.title || "Подтверждение")}</h2>
+            <p class="modal-sub">${esc(opts.text || "")}</p>
+            <div class="modal-actions">
+              <button type="button" class="btn btn-ghost" data-confirm-no>${esc(opts.cancelLabel || "Отмена")}</button>
+              <button type="button" class="btn ${opts.danger ? "btn-danger-soft" : "btn-primary"}" data-confirm-yes>${esc(opts.confirmLabel || "Подтвердить")}</button>
             </div>
-            <label>Тема <select id="theme">
-              <option value="auto">Как на устройстве</option><option value="light">Светлая</option><option value="dark">Тёмная</option>
-            </select></label>
-            <label class="check"><input type="checkbox" id="love">Показывать личную открытку</label>
-            <button>Сохранить оформление</button>
-          </form>
-        </article>
-        <article class="card">
-          <h2>Мои данные</h2>
-          <p class="muted">Резервная копия защищена паролем дневника на момент скачивания. Без этого пароля её нельзя восстановить.</p>
-          <div class="stack">
-            <button id="backup" class="quiet">Скачать зашифрованную копию</button>
-          </div>
-          <details>
-            <summary>Импорт истории или восстановление копии</summary>
-            <form id="importForm">
-              <label>JSON-файл с устройства <input id="file" type="file" accept=".json,application/json" required></label>
-              <label>Пароль копии — только для зашифрованного файла
-                <input id="backupPass" type="password" autocomplete="off">
-              </label>
-              <small>История начал добавляется к записям. Полная резервная копия заменяет содержимое дневника после подтверждения.</small>
-              <button>Импортировать на это устройство</button>
-            </form>
-          </details>
-        </article>
-        <article class="card">
-          <h2>Приватность</h2>
-          <p class="muted">Пароль защищает сохранённые данные, но не открытый экран. На общем устройстве закрывай дневник после использования. Печатная сводка не зашифрована.</p>
-          <div class="stack"><button id="erase" class="danger">Удалить дневник с этого устройства</button></div>
-        </article>
-      </section>
+          </div>`, { onClose: () => finish(false) });
+        const layer = modalStack[modalStack.length - 1] && modalStack[modalStack.length - 1].el;
+        const yes = layer && layer.querySelector("[data-confirm-yes]");
+        const no = layer && layer.querySelector("[data-confirm-no]");
+        if (no) no.addEventListener("click", () => { finish(false); closeModal(); });
+        if (yes) yes.addEventListener("click", () => { finish(true); closeModal(); });
+      });
+    }
 
-      <nav class="tabs" aria-label="Разделы">
-        <button data-page="home" aria-current="page"><span aria-hidden="true">♡</span>Сегодня</button>
-        <button data-page="cal"><span aria-hidden="true">▦</span>Календарь</button>
-        <button data-page="stats"><span aria-hidden="true">▥</span>Анализ</button>
-        <button data-page="settings"><span aria-hidden="true">☼</span>Мой Cycle</button>
-      </nav>
-    </div>
-  </main>
-  <div id="toast" role="status" aria-live="polite" hidden></div>
-  <script type="module" src="./cycle.js"></script>
+    // ============================================================
+    // Навигация и месячные
+    // ============================================================
+
+    function switchTab(tab) {
+      if (!["today", "calendar", "analytics", "settings"].includes(tab)) return;
+      ui.tab = tab;
+      render();
+      window.scrollTo(0, 0);
+    }
+
+    function selectDay(iso) {
+      if (!isValidISO(iso)) return;
+      const fromOtherTab = ui.tab !== "calendar";
+      ui.selectedDate = iso;
+      const d = parseISO(iso);
+      ui.calendarMonth = new Date(d.getFullYear(), d.getMonth(), 1);
+      ui.tab = "calendar";
+      render();
+      if (fromOtherTab) window.scrollTo(0, 0);
+    }
+
+    function shiftCalendar(delta) {
+      const base = ui.calendarMonth instanceof Date && !Number.isNaN(ui.calendarMonth.getTime())
+        ? ui.calendarMonth
+        : new Date();
+      ui.calendarMonth = new Date(base.getFullYear(), base.getMonth() + delta, 1);
+      render();
+    }
+
+    function validatePeriods(periods) {
+      const sorted = [...periods].sort((a, b) => a.start.localeCompare(b.start));
+      const today = todayISO();
+      for (let i = 0; i < sorted.length; i++) {
+        const p = sorted[i];
+        if (!isValidISO(p.start)) return "Некорректная дата начала.";
+        if (p.start > today) return "Дата начала не может быть в будущем.";
+        if (p.end !== null && p.end !== undefined) {
+          if (!isValidISO(p.end)) return "Некорректная дата окончания.";
+          if (p.end < p.start) return "Окончание месячных раньше их начала.";
+          if (p.end > today) return "Дата окончания не может быть в будущем.";
+        }
+        if (i > 0) {
+          const prev = sorted[i - 1];
+          const prevEnd = prev.end || today;
+          if (prevEnd >= p.start) {
+            return "Отметки пересекаются. Проверь даты окончания и начала.";
+          }
+        }
+      }
+      return "";
+    }
+
+    function quickAddPeriodToday() {
+      const today = todayISO();
+      if (findPeriodOn(today)) {
+        toast("Сегодня месячные уже отмечены — изменить дату можно в календаре");
+        return;
+      }
+      const backup = state.periods.map(p => ({ ...p }));
+      state.periods.push({ id: uid(), start: today, end: null });
+      state.periods.sort((a, b) => a.start.localeCompare(b.start));
+      normalizePeriodsForOpen();
+      const problem = validatePeriods(state.periods);
+      if (problem) {
+        state.periods = backup;
+        toast(problem + " Открой календарь и поправь предыдущую отметку.");
+        return;
+      }
+      persist();
+      invalidatePrediction();
+      render();
+      toast("Начало месячных отмечено");
+    }
+
+    function quickEndPeriodToday() {
+      const today = todayISO();
+      const open = getOpenPeriod();
+      if (!open) {
+        toast("Сейчас нет открытой отметки месячных");
+        return;
+      }
+      if (today < open.start) return;
+      open.end = today;
+      persist();
+      invalidatePrediction();
+      render();
+      toast("Месячные отмечены завершёнными");
+    }
+
+    function openPeriodModal(existingStart, defaultStart) {
+      const today = todayISO();
+      const existing = existingStart
+        ? state.periods.find(p => p.start === existingStart) || null
+        : null;
+      const start = existing
+        ? existing.start
+        : (isValidISO(defaultStart) && defaultStart <= today ? defaultStart : today);
+      const end = existing && existing.end ? existing.end : "";
+
+      openModal(`
+        <div class="modal" role="dialog" aria-modal="true" aria-label="Месячные">
+          <button type="button" class="modal-close" data-modal-close aria-label="Закрыть">×</button>
+          <h2 class="modal-title">${existing ? "Изменить месячные" : "Начало месячных"}</h2>
+          <p class="modal-sub">Первый день — когда начались месячные. Последний день можно не указывать, если кровотечение ещё идёт.</p>
+          <form id="period-form" class="form-stack" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="pf-start">Первый день</label>
+                <input class="input" id="pf-start" type="date" max="${today}" value="${esc(start)}" required>
+              </div>
+              <div class="field">
+                <label for="pf-end">Последний день</label>
+                <input class="input" id="pf-end" type="date" max="${today}" value="${esc(end)}">
+              </div>
+            </div>
+            <p class="privacy-note">Если оставить последний день пустым, Cycle считает месячные идущими, пока не начнётся новый цикл или не истечёт средняя длительность.</p>
+            <div id="period-error" class="modal-error" hidden></div>
+            <div class="modal-actions">
+              ${existing ? `<button type="button" class="btn btn-danger-soft" id="period-delete">Удалить</button>` : ""}
+              <button type="button" class="btn btn-ghost" data-modal-close>Отмена</button>
+              <button type="submit" class="btn btn-primary">Сохранить</button>
+            </div>
+          </form>
+        </div>`, { focus: "#pf-start" });
+
+      const form = $("#period-form");
+      const showError = msg => {
+        const box = $("#period-error");
+        box.textContent = msg || "";
+        box.hidden = !msg;
+      };
+
+      form.addEventListener("submit", e => {
+        e.preventDefault();
+        const startVal = $("#pf-start").value;
+        const endVal = $("#pf-end").value;
+        if (!isValidISO(startVal)) return showError("Укажи корректный первый день месячных.");
+        if (startVal > today) return showError("Первый день не может быть в будущем.");
+        if (endVal && !isValidISO(endVal)) return showError("Проверь последний день месячных.");
+        if (endVal && endVal < startVal) return showError("Последний день не может быть раньше первого.");
+        if (endVal && endVal > today) return showError("Последний день не может быть в будущем.");
+
+        const backup = state.periods.map(p => ({ ...p }));
+        const sameStart = state.periods.find(p => p.start === startVal);
+        const id = existing ? existing.id : (sameStart ? sameStart.id : uid());
+        state.periods = state.periods.filter(p =>
+          p.start !== startVal && p.start !== (existing ? existing.start : ""));
+        state.periods.push({ id, start: startVal, end: endVal || null });
+        state.periods.sort((a, b) => a.start.localeCompare(b.start));
+        normalizePeriodsForOpen();
+
+        const problem = validatePeriods(state.periods);
+        if (problem) {
+          state.periods = backup;
+          return showError(problem);
+        }
+        persist();
+        invalidatePrediction();
+        closeModal();
+        render();
+        toast(existing ? "Даты месячных обновлены" : "Начало месячных отмечено");
+      });
+
+      const del = $("#period-delete");
+      if (del && existing) {
+        del.addEventListener("click", async () => {
+          const ok = await confirmDialog({
+            title: "Удалить отметку о месячных?",
+            text: `${fmtDate(existing.start)}${existing.end ? " — " + fmtDate(existing.end) : ""}. Записи дневника останутся.`,
+            confirmLabel: "Удалить",
+            danger: true
+          });
+          if (!ok) return;
+          state.periods = state.periods.filter(p => p.start !== existing.start);
+          persist();
+          invalidatePrediction();
+          closeModal();
+          render();
+          toast("Отметка удалена");
+        });
+      }
+    }
+
+    // ============================================================
+    // Дневник
+    // ============================================================
+
+    function cycleDayText(iso) {
+      if (!isValidISO(iso) || iso > todayISO()) return "";
+      const starts = sortPeriods().map(p => p.start).filter(s => s <= iso);
+      if (!starts.length) return "";
+      const lastStart = starts[starts.length - 1];
+      return ` · день ${diffDays(lastStart, iso) + 1} цикла`;
+    }
+
+    function openDiary(dateISO, opts = {}) {
+      const today = todayISO();
+      if (!isValidISO(dateISO)) dateISO = today;
+      if (dateISO > today) {
+        toast("На будущую дату дневник заполнить нельзя");
+        return;
+      }
+
+      const rawEntry = state.daily[dateISO];
+      const existing = rawEntry && !isEmptyEntry(rawEntry) ? rawEntry : null;
+      const draft = existing || {};
+      const selectedMood = opts.mood || draft.mood || "";
+      const selectedSymptoms = Array.isArray(draft.symptoms) ? draft.symptoms : [];
+      const rangeValue = value => value != null && Number.isFinite(Number(value)) ? Number(value) : 0;
+
+      openModal(`
+        <div class="modal" role="dialog" aria-modal="true" aria-label="Дневник">
+          <button type="button" class="modal-close" data-modal-close aria-label="Закрыть">×</button>
+          <h2 class="modal-title">Дневник</h2>
+          <p class="modal-sub">${esc(fmtDateLongWeekday(dateISO))}${esc(cycleDayText(dateISO))}</p>
+          <form id="diary-form" class="form-stack" novalidate>
+            <div>
+              <div class="field-label" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                <span>Настроение</span>
+                <button type="button" class="link-btn" id="diary-clear-mood">Сбросить</button>
+              </div>
+              <div class="mood-grid">
+                ${MOODS.map(m => `
+                  <label class="mood-option">
+                    <input type="radio" name="mood" value="${m.id}" ${selectedMood === m.id ? "checked" : ""}>
+                    <span><b>${m.emoji}</b>${esc(m.label)}</span>
+                  </label>`).join("")}
+              </div>
+            </div>
+
+            <div>
+              <div class="field-label" style="margin-bottom:8px">Симптомы</div>
+              <div class="chip-grid">
+                ${SYMPTOMS.map(sm => `
+                  <label class="chip-check">
+                    <input type="checkbox" name="symptoms" value="${sm.id}" ${selectedSymptoms.includes(sm.id) ? "checked" : ""}>
+                    <span>${sm.emoji} ${esc(sm.label)}</span>
+                  </label>`).join("")}
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="df-pain">Боль</label>
+                <div class="range-row">
+                  <input class="range" id="df-pain" name="pain" type="range" min="0" max="10" step="1" value="${rangeValue(draft.pain)}">
+                  <span class="range-value" id="df-pain-val">${rangeValue(draft.pain)}</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="df-stress">Стресс</label>
+                <div class="range-row">
+                  <input class="range" id="df-stress" name="stress" type="range" min="0" max="10" step="1" value="${rangeValue(draft.stress)}">
+                  <span class="range-value" id="df-stress-val">${rangeValue(draft.stress)}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="df-sleep">Сон, часов</label>
+                <input class="input" id="df-sleep" name="sleep" type="number" inputmode="decimal" min="0" max="24" step="0.1" placeholder="напр. 7.5" value="${draft.sleep != null ? esc(draft.sleep) : ""}">
+              </div>
+              <div class="field">
+                <label for="df-water">Вода, стаканов</label>
+                <input class="input" id="df-water" name="water" type="number" inputmode="numeric" min="0" max="30" step="1" placeholder="напр. 6" value="${draft.water != null ? esc(draft.water) : ""}">
+              </div>
+              <div class="field">
+                <label for="df-weight">Вес, кг</label>
+                <input class="input" id="df-weight" name="weight" type="number" inputmode="decimal" min="20" max="300" step="0.1" placeholder="напр. 58.4" value="${draft.weight != null ? esc(draft.weight) : ""}">
+              </div>
+              <div class="field">
+                <label for="df-bt">Базальная температура, °C</label>
+                <input class="input" id="df-bt" name="bt" type="number" inputmode="decimal" min="33" max="43" step="0.05" placeholder="напр. 36.6" value="${draft.bt != null ? esc(draft.bt) : ""}">
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field"><label for="df-flow">Выделения</label><select class="select" id="df-flow" name="flow">${options(FLOW_OPTIONS, draft.flow || "")}</select></div>
+              <div class="field"><label for="df-discharge">Характер выделений</label><select class="select" id="df-discharge" name="discharge">${options(DISCHARGE_OPTIONS, draft.discharge || "")}</select></div>
+              <div class="field"><label for="df-energy">Энергия</label><select class="select" id="df-energy" name="energy">${options(ENERGY_OPTIONS, draft.energy != null ? String(draft.energy) : "")}</select></div>
+              <div class="field"><label for="df-ovu">Тест на овуляцию</label><select class="select" id="df-ovu" name="ovulationTest">${options(OVULATION_TEST_OPTIONS, draft.ovulationTest || "")}</select></div>
+              <div class="field"><label for="df-preg">Тест на беременность</label><select class="select" id="df-preg" name="pregnancyTest">${options(PREGNANCY_TEST_OPTIONS, draft.pregnancyTest || "")}</select></div>
+            </div>
+
+            <label class="check-line"><input type="checkbox" name="intimacy" ${draft.intimacy ? "checked" : ""}> Была близость</label>
+
+            <div class="field">
+              <label for="df-notes">Заметки</label>
+              <textarea class="textarea" id="df-notes" name="notes" maxlength="2000" placeholder="Как ты себя чувствуешь, что помогает...">${esc(draft.notes || "")}</textarea>
+            </div>
+            <div class="field">
+              <label for="df-meds">Лекарства и добавки</label>
+              <input class="input" id="df-meds" name="meds" maxlength="500" placeholder="Если принимала что-то сегодня" value="${esc(draft.meds || "")}">
+            </div>
+
+            <div id="diary-error" class="modal-error" hidden></div>
+
+            <div class="modal-actions">
+              ${existing ? `<button type="button" class="btn btn-danger-soft" id="diary-delete">Удалить</button>` : ""}
+              <button type="button" class="btn btn-ghost" data-modal-close>Отмена</button>
+              <button type="submit" class="btn btn-primary">Сохранить</button>
+            </div>
+          </form>
+        </div>`);
+
+      const form = $("#diary-form");
+      const syncRange = (input, output) => {
+        if (!input || !output) return;
+        const update = () => { output.textContent = input.value; };
+        input.addEventListener("input", update);
+        update();
+      };
+      syncRange($("#df-pain"), $("#df-pain-val"));
+      syncRange($("#df-stress"), $("#df-stress-val"));
+
+      const clearMood = $("#diary-clear-mood");
+      if (clearMood) clearMood.addEventListener("click", () => {
+        $$('input[name="mood"]', form).forEach(input => { input.checked = false; });
+      });
+
+      form.addEventListener("submit", e => {
+        e.preventDefault();
+        const fd = new FormData(form);
+        const showError = msg => {
+          const box = $("#diary-error");
+          box.textContent = msg || "";
+          box.hidden = !msg;
+          if (msg) { try { box.scrollIntoView({ block: "nearest" }); } catch (err) {} }
+        };
+
+        const numberFrom = (name, label, rangeText, min, max) => {
+          const raw = fd.get(name);
+          if (raw == null || String(raw).trim() === "") return { value: null };
+          const value = Number(String(raw).trim().replace(",", "."));
+          if (!Number.isFinite(value) || value < min || value > max) {
+            return { error: `${label}: допустимое значение от ${rangeText}.` };
+          }
+          return { value };
+        };
+
+        const sleep = numberFrom("sleep", "Сон", "0 до 24 часов", 0, 24);
+        if (sleep.error) return showError(sleep.error);
+        const water = numberFrom("water", "Вода", "0 до 30 стаканов", 0, 30);
+        if (water.error) return showError(water.error);
+        const weight = numberFrom("weight", "Вес", "20 до 300 кг", 20, 300);
+        if (weight.error) return showError(weight.error);
+        const bt = numberFrom("bt", "Базальная температура", "33 до 43 °C", 33, 43);
+        if (bt.error) return showError(bt.error);
+
+        const pain = numOrNull(fd.get("pain"));
+        const stress = numOrNull(fd.get("stress"));
+        const energyRaw = fd.get("energy");
+        const entry = {
+          mood: String(fd.get("mood") || ""),
+          symptoms: fd.getAll("symptoms").filter(id => SYMPTOM_MAP[id]),
+          pain: pain != null && pain > 0 ? clamp(Math.round(pain), 0, 10) : null,
+          stress: stress != null && stress > 0 ? clamp(Math.round(stress), 0, 10) : null,
+          sleep: sleep.value,
+          water: water.value,
+          weight: weight.value,
+          bt: bt.value,
+          flow: String(fd.get("flow") || ""),
+          discharge: String(fd.get("discharge") || ""),
+          energy: energyRaw ? Number(energyRaw) : null,
+          ovulationTest: String(fd.get("ovulationTest") || ""),
+          pregnancyTest: String(fd.get("pregnancyTest") || ""),
+          intimacy: fd.get("intimacy") === "on",
+          notes: String(fd.get("notes") || "").trim().slice(0, 2000),
+          meds: String(fd.get("meds") || "").trim().slice(0, 500)
+        };
+        if (entry.energy != null && !Number.isFinite(entry.energy)) entry.energy = null;
+
+        const empty = isEmptyEntry(entry);
+        if (empty) delete state.daily[dateISO];
+        else state.daily[dateISO] = entry;
+
+        persist();
+        invalidatePrediction();
+        closeModal();
+        if (ui.tab !== "settings") render();
+        toast(empty
+          ? (existing ? "Пустая запись — день удалён из дневника" : "Пустая запись не сохранена")
+          : (existing ? "Запись дневника обновлена" : "Запись добавлена в дневник"));
+      });
+
+      const del = $("#diary-delete");
+      if (del) del.addEventListener("click", async () => {
+        const ok = await confirmDialog({
+          title: "Удалить запись дневника?",
+          text: `Запись за ${fmtDate(dateISO)} будет удалена. Отметки месячных останутся.`,
+          confirmLabel: "Удалить",
+          danger: true
+        });
+        if (!ok) return;
+        delete state.daily[dateISO];
+        persist();
+        invalidatePrediction();
+        closeModal();
+        if (ui.tab !== "settings") render();
+        toast("Запись дневника удалена");
+      });
+    }
+
+    // ============================================================
+    // Главная — «Сегодня»
+    // ============================================================
+
+    function renderToday() {
+      const today = todayISO();
+      const pred = getPrediction();
+      const open = getOpenPeriod();
+      const name = (state.user.name || "").trim();
+      const partner = (state.user.partner || "").trim();
+      const lens = getCycleLens();
+      const daily = getDailyStats();
+      const rawToday = state.daily[today];
+      const todayEntry = rawToday && !isEmptyEntry(rawToday) ? rawToday : null;
+
+      const hour = new Date().getHours();
+      const greeting = greetingForHour(hour);
+      const openDay = open ? diffDays(open.start, today) + 1 : null;
+
+      let kicker, number, sub, progress;
+      if (open) {
+        kicker = "День месячных";
+        number = openDay;
+        sub = `Идут с ${fmtDate(open.start)}`;
+        progress = clamp(openDay / Math.max(1, getAveragePeriodDuration()), 0, 1);
+      } else if (pred.available) {
+        kicker = "День цикла";
+        number = pred.currentDay;
+        sub = phaseText(pred, null);
+        progress = clamp(pred.currentDay / Math.max(1, pred.centralLength), 0, 1);
+      } else {
+        kicker = "Сегодня";
+        number = parseISO(today).getDate();
+        sub = "Отметь начало месячных, и Cycle начнёт считать твой ритм.";
+        progress = 0;
+      }
+      const circumference = 2 * Math.PI * 96;
+      const dashOffset = (circumference * (1 - progress)).toFixed(2);
+
+      const statusHtml = open
+        ? `<div class="period-status"><span class="status-dot"></span>Месячные идут · день ${openDay}&nbsp;<button type="button" class="link-btn" data-action="edit-period" data-date="${open.start}">изменить</button></div>`
+        : (pred.available && pred.daysUntilStart === 0
+          ? `<div class="period-status" style="color:var(--lav)"><span class="status-dot" style="background:var(--lav);box-shadow:0 0 0 5px var(--lav-soft)"></span>Прогноз: месячные могут начаться сегодня</div>`
+          : "");
+
+      const primaryAction = open
+        ? `<button type="button" class="btn btn-primary" data-action="end-period-today">Месячные закончились</button>`
+        : `<button type="button" class="btn btn-primary" data-action="start-period-today">＋ Отметить начало месячных</button>`;
+
+      const hero = `
+        <article class="card hero-card">
+          <div class="cycle-ring-wrap">
+            <svg class="ring-svg" viewBox="0 0 228 228" aria-hidden="true">
+              <defs>
+                <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FF6F96"></stop>
+                  <stop offset="55%" stop-color="#F64E82"></stop>
+                  <stop offset="100%" stop-color="#A88BF7"></stop>
+                </linearGradient>
+              </defs>
+              <circle class="ring-track" cx="114" cy="114" r="96"></circle>
+              <circle class="ring-progress" cx="114" cy="114" r="96" stroke-dasharray="${circumference.toFixed(2)}" stroke-dashoffset="${dashOffset}"></circle>
+            </svg>
+            <div class="ring-center">
+              <div class="ring-kicker">${esc(kicker)}</div>
+              <div class="ring-number">${number}</div>
+              <div class="ring-sub">${esc(sub)}</div>
+            </div>
+          </div>
+          <div class="hero-actions">
+            ${primaryAction}
+            <button type="button" class="btn btn-soft" data-action="open-diary">Заполнить дневник</button>
+            ${statusHtml}
+          </div>
+        </article>`;
+
+      let loveHtml = "";
+      if (state.settings.romantic) {
+        const moodId = todayEntry && todayEntry.mood ? todayEntry.mood : "";
+        let category = "default";
+        if (open) category = "period";
+        else if (todayEntry && typeof todayEntry.pain === "number" && todayEntry.pain >= 5) category = "pain";
+        else if (["sad", "sensitive", "anxious", "angry", "stressed", "irritable"].includes(moodId)) category = "sad";
+        else if (["loved", "happy", "calm"].includes(moodId)) category = "good";
+        const list = LOVE_MESSAGES[category] || LOVE_MESSAGES.default;
+        const message = list[hashString(today + "|" + category) % list.length];
+        let badge = "";
+        if (isValidISO(state.user.relationshipStart) && state.user.relationshipStart <= today) {
+          const together = diffDays(state.user.relationshipStart, today) + 1;
+          badge = `вместе ${daysLabel(together)}`;
+        }
+        loveHtml = `
+          <article class="card love-card">
+            <div class="love-title">Маленькое напоминание${partner ? ` от ${esc(partner)}` : ""} ♡</div>
+            <div class="love-message">${esc(message)}</div>
+            <div class="love-footer">
+              <span>${partner ? `— ${esc(partner)}` : "— Cycle"}</span>
+              ${badge ? `<span class="love-days">${esc(badge)}</span>` : ""}
+            </div>
+          </article>`;
+      }
+
+      let predictionHtml = "";
+      if (!pred.available) {
+        const info = pred.reason === "not_enough"
+          ? {
+              title: "Нужно ещё одно начало",
+              text: "Пока известна только одна дата. После следующего начала месячных Cycle рассчитает длину цикла и даст первый прогноз."
+            }
+          : {
+              title: "Прогноз появится после первого начала",
+              text: "Отметь первый день месячных в календаре — Cycle запомнит дату и начнёт считать цикл. Дневник можно вести уже сейчас."
+            };
+        predictionHtml = `
+          <article class="card prediction-card">
+            <div class="pred-top">
+              <div>
+                <div class="eyebrow">Прогноз</div>
+                <div class="pred-date">${esc(info.title)}</div>
+              </div>
+            </div>
+            <p class="pred-note">${esc(info.text)}</p>
+          </article>`;
+      } else {
+        const d = pred.daysUntilStart;
+        const when = d > 0
+          ? `через ${daysLabel(d)}`
+          : d === 0
+            ? "ожидаются сегодня"
+            : `прогноз был ${daysLabel(Math.abs(d))} назад`;
+        const dueLine = d < 0
+          ? `<p class="pred-note">Если месячные уже начались, отметь новое начало в календаре — прогноз пересчитается. Cycle не сдвигает дату сам.</p>`
+          : "";
+        const fertItem = pred.future && pred.future[0];
+        const fert = state.settings.showFertility && fertItem && fertItem.fertileEnd >= today
+          ? `<p class="pred-note">Фертильное окно (календарная оценка): ${fmtRange(fertItem.fertileStart, fertItem.fertileEnd)} · овуляция ≈ ${fmtDate(fertItem.ovulation)}. Это не метод контрацепции.</p>`
+          : "";
+        const avg = lens.length ? mean(lens) : null;
+        predictionHtml = `
+          <article class="card prediction-card">
+            <div class="pred-top">
+              <div>
+                <div class="eyebrow">Прогноз</div>
+                <div class="pred-date">${fmtDate(pred.predictedStart)}</div>
+                <div class="pred-range">${when} · вероятное окно ${fmtRange(pred.rangeStart, pred.rangeEnd)}</div>
+              </div>
+              <span class="conf-pill conf-${pred.confidence}">${CONF_LABEL[pred.confidence]}</span>
+            </div>
+            <p class="pred-note">${esc(pred.note)}${avg != null ? ` Средняя длина цикла по истории: ${fmt1(avg)} дн.` : ""}</p>
+            ${dueLine}
+            ${fert}
+          </article>`;
+      }
+
+      const mondayOffset = (parseISO(today).getDay() + 6) % 7;
+      const monday = addDaysISO(today, -mondayOffset);
+      const weekCells = [];
+      for (let i = 0; i < 7; i++) {
+        const iso = addDaysISO(monday, i);
+        const actual = isActualPeriodDate(iso);
+        const predicted = iso >= today && isPredictedPeriodDate(iso, pred);
+        const hasLog = !!(state.daily[iso] && !isEmptyEntry(state.daily[iso]));
+        const cls = ["week-day"];
+        if (iso === today) cls.push("today");
+        if (actual) cls.push("period");
+        else if (predicted) cls.push("pred");
+        const marks = [fmtDateLongWeekday(iso)];
+        if (actual) marks.push("месячные");
+        if (!actual && predicted) marks.push("прогноз начала");
+        if (hasLog) marks.push("есть запись дневника");
+        weekCells.push(`<button type="button" class="${cls.join(" ")}" data-action="select-day" data-date="${iso}" aria-label="${esc(marks.join(", "))}"><span class="wd">${WEEKDAYS[i]}</span><span class="dn">${parseISO(iso).getDate()}</span>${hasLog ? '<span class="log-dot"></span>' : ""}</button>`);
+      }
+      const weekHtml = `
+        <section class="card">
+          <div class="section-head"><h2>Эта неделя</h2><button type="button" class="link-btn" data-tab="calendar">Календарь →</button></div>
+          <div class="week-strip">${weekCells.join("")}</div>
+        </section>`;
+
+      const quickMoods = ["loved", "happy", "calm", "neutral", "sad"];
+      const moodButtons = quickMoods.filter(id => MOOD_MAP[id]).map(id => {
+        const m = MOOD_MAP[id];
+        const selected = !!(todayEntry && todayEntry.mood === id);
+        return `<button type="button" class="mood-btn ${selected ? "selected" : ""}" data-action="mood-quick" data-mood="${id}" aria-pressed="${selected}"><span class="mood-emoji">${m.emoji}</span><span class="mood-label">${esc(m.label)}</span></button>`;
+      }).join("");
+      const moodHtml = `
+        <section class="card">
+          <div class="section-head"><h2>Как ты сегодня?</h2><button type="button" class="link-btn" data-action="open-diary">Дневник →</button></div>
+          <div class="mood-row">${moodButtons}</div>
+        </section>`;
+
+      const lastPeriod = sortPeriods().filter(p => p.start <= today).slice(-1)[0] || null;
+      const minis = [
+        {
+          tab: "analytics", icon: "🔄", label: "Средний цикл",
+          value: lens.length ? `${fmt1(mean(lens))} дн.` : "—"
+        },
+        lastPeriod
+          ? { action: "select-day", date: lastPeriod.start, icon: "🌸", label: "Последние месячные", value: fmtShort(lastPeriod.start) }
+          : { action: "start-period-today", icon: "🌸", label: "Последние месячные", value: "—" },
+        {
+          action: "open-diary", icon: "😴", label: "Сон в среднем",
+          value: daily.avgSleep != null ? formatSleep(daily.avgSleep) : "—"
+        },
+        {
+          action: "open-diary", icon: "📔", label: "Записей в дневнике",
+          value: `${daily.count} ${plural(daily.count, ["день", "дня", "дней"])}`
+        }
+      ];
+      const miniHtml = `<div class="mini-grid">${minis.map(m => {
+        const attrs = m.tab
+          ? `data-tab="${m.tab}"`
+          : `data-action="${m.action}"${m.date ? ` data-date="${m.date}"` : ""}`;
+        return `<button type="button" class="mini-card" ${attrs}><span class="mini-icon" aria-hidden="true">${m.icon}</span><span class="mini-label">${esc(m.label)}</span><span class="mini-value">${esc(m.value)}</span></button>`;
+      }).join("")}</div>`;
+
+      const subBits = [fmtDateLongWeekday(today)];
+      if (open) subBits.push(`день ${openDay} месячных`);
+      else if (pred.available) subBits.push(`день ${pred.currentDay} цикла`);
+
+      mainEl.innerHTML = `
+        <section class="page">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">${esc(greeting)}</div>
+              <h1 class="hello">${name ? `Привет, ${esc(name)}<span class="heart"> ♡</span>` : `Твой ритм<span class="heart"> ♡</span>`}</h1>
+              <p class="hello-sub">${esc(subBits.join(" · "))}</p>
+            </div>
+          </div>
+          ${hero}
+          ${loveHtml}
+          ${predictionHtml}
+          ${weekHtml}
+          ${moodHtml}
+          ${miniHtml}
+        </section>`;
+    }
+
+    // ============================================================
+    // Календарь
+    // ============================================================
+
+    function renderCalendar() {
+      const today = todayISO();
+      const pred = getPrediction();
+      const selected = isValidISO(ui.selectedDate) ? ui.selectedDate : today;
+      const cursor = ui.calendarMonth instanceof Date && !Number.isNaN(ui.calendarMonth.getTime())
+        ? ui.calendarMonth
+        : new Date();
+      const year = cursor.getFullYear();
+      const monthIndex = cursor.getMonth();
+
+      const firstDay = new Date(year, monthIndex, 1);
+      const offset = (firstDay.getDay() + 6) % 7;
+      const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
+      const totalCells = Math.ceil((offset + daysInMonth) / 7) * 7;
+
+      const cells = [];
+      for (let idx = 0; idx < totalCells; idx++) {
+        const cellDate = new Date(year, monthIndex, 1 - offset + idx);
+        const iso = isoFromDate(cellDate);
+        const actual = isActualPeriodDate(iso);
+        const predicted = iso >= today && isPredictedPeriodDate(iso, pred);
+        const fertStatus = getFertilityStatus(iso, pred);
+        const hasLog = !!(state.daily[iso] && !isEmptyEntry(state.daily[iso]));
+
+        const cls = ["day-cell"];
+        if (cellDate.getMonth() !== monthIndex) cls.push("outside");
+        if (iso === today) cls.push("today");
+        if (iso === selected) cls.push("selected");
+        if (actual) cls.push("period");
+        if (predicted) cls.push("predicted-period");
+        if (fertStatus === "fertile") cls.push("fertile");
+        if (fertStatus === "ovulation") cls.push("ovulation");
+        if (hasLog) cls.push("has-log");
+
+        const marks = [fmtDateLongWeekday(iso)];
+        if (actual) marks.push("месячные");
+        if (predicted) marks.push("прогноз начала месячных");
+        if (fertStatus === "fertile") marks.push("фертильное окно");
+        if (fertStatus === "ovulation") marks.push("предполагаемая овуляция");
+        if (hasLog) marks.push("есть запись дневника");
+
+        cells.push(`<button type="button" class="${cls.join(" ")}" data-action="select-day" data-date="${iso}" aria-label="${esc(marks.join(", "))}" aria-pressed="${iso === selected}">${cellDate.getDate()}</button>`);
+      }
+
+      const weekdaysHtml = WEEKDAYS.map(d => `<span class="cal-weekday">${d}</span>`).join("");
+
+      const selectedIsFuture = selected > today;
+      const selectedRaw = state.daily[selected];
+      const selectedEntry = selectedRaw && !isEmptyEntry(selectedRaw) ? selectedRaw : null;
+      const selectedPeriod = findPeriodOn(selected);
+      const predictedSel = selected >= today && isPredictedPeriodDate(selected, pred);
+      const fertSel = getFertilityStatus(selected, pred);
+
+      let cycleInfo = null;
+      if (selected <= today) {
+        const starts = sortPeriods().map(p => p.start).filter(s => s <= selected);
+        if (starts.length) {
+          const lastStart = starts[starts.length - 1];
+          cycleInfo = { start: lastStart, day: diffDays(lastStart, selected) + 1 };
+        }
+      }
+
+      const tags = [];
+      if (selectedPeriod) {
+        tags.push(`<span class="tag tag-period">Месячные · день ${diffDays(selectedPeriod.start, selected) + 1}</span>`);
+      }
+      if (predictedSel) tags.push(`<span class="tag tag-pred">Прогноз начала месячных</span>`);
+      if (fertSel === "fertile") tags.push(`<span class="tag tag-fert">Фертильное окно · оценка</span>`);
+      if (fertSel === "ovulation") tags.push(`<span class="tag tag-fert">Овуляция ≈ · оценка</span>`);
+      if (selected <= today && cycleInfo) tags.push(`<span class="tag tag-neutral">День ${cycleInfo.day} цикла</span>`);
+      if (selected === today) tags.push(`<span class="tag tag-neutral">Сегодня</span>`);
+      if (selectedIsFuture) tags.push(`<span class="tag tag-neutral">Будущая дата</span>`);
+      if (!tags.length) tags.push(`<span class="tag tag-neutral">Без отметок</span>`);
+
+      const logText = selectedEntry
+        ? (dailyEntrySummary(selectedEntry).join(" · ") || "Есть запись дневника")
+        : selectedIsFuture
+          ? "На будущие даты дневник не заполняется — здесь только прогноз."
+          : "Записей за этот день пока нет.";
+
+      const actions = [];
+      if (!selectedIsFuture) {
+        actions.push(`<button type="button" class="btn ${selectedEntry ? "btn-soft" : "btn-primary"} btn-sm" data-action="open-diary" data-date="${selected}">${selectedEntry ? "Изменить дневник" : "Заполнить дневник"}</button>`);
+        if (selectedPeriod) {
+          actions.push(`<button type="button" class="btn btn-ghost btn-sm" data-action="edit-period" data-date="${selectedPeriod.start}">Изменить месячные</button>`);
+        } else {
+          actions.push(`<button type="button" class="btn btn-soft btn-sm" data-action="period-modal" data-date="${selected}">Отметить начало месячных</button>`);
+        }
+      }
+
+      const detailHtml = `
+        <article class="card day-detail">
+          <div class="day-detail-head">
+            <div>
+              <div class="day-detail-date">${esc(fmtDateLongWeekday(selected))}</div>
+            </div>
+          </div>
+          <div class="tag-row">${tags.join("")}</div>
+          <div class="day-log">${esc(logText)}</div>
+          ${actions.length ? `<div class="btn-row">${actions.join("")}</div>` : ""}
+        </article>`;
+
+      mainEl.innerHTML = `
+        <section class="page">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">Календарь</div>
+              <h1 class="page-title">Твой цикл по дням</h1>
+              <p class="page-sub">Отмечай первый день месячных, а Cycle подскажет примерное окно следующего начала. Пунктир — прогноз, он не гарантирует дату.</p>
+            </div>
+          </div>
+          <article class="card calendar-card">
+            <div class="cal-head">
+              <div class="cal-title">${MONTHS[monthIndex]} ${year}</div>
+              <div class="cal-actions">
+                <button type="button" class="cal-nav" data-action="cal-prev" aria-label="Предыдущий месяц">‹</button>
+                <button type="button" class="cal-today-btn" data-action="cal-today">Сегодня</button>
+                <button type="button" class="cal-nav" data-action="cal-next" aria-label="Следующий месяц">›</button>
+              </div>
+            </div>
+            <div class="legend">
+              <span class="legend-item"><i class="legend-dot p"></i>Месячные</span>
+              <span class="legend-item"><i class="legend-dot pred"></i>Прогноз</span>
+              ${state.settings.showFertility ? `<span class="legend-item"><i class="legend-dot f"></i>Фертильное окно</span><span class="legend-item"><i class="legend-dot o"></i>Овуляция (оценка)</span>` : ""}
+              <span class="legend-item"><i class="legend-dot note"></i>Дневник</span>
+            </div>
+            <div class="cal-grid">
+              ${weekdaysHtml}
+              ${cells.join("")}
+            </div>
+          </article>
+          ${detailHtml}
+        </section>`;
+    }
+
+    // ============================================================
+    // Аналитика
+    // ============================================================
+
+    function renderAnalytics() {
+      const lens = getCycleLens();
+      const stats = computeStats(lens);
+      const pred = getPrediction();
+      const daily = getDailyStats();
+      const durations = getPeriodDurations();
+      const cycles = getCycleHistory().filter(c => !c.current).slice(-12);
+
+      const statCards = [
+        ["Средний цикл", stats ? `${fmt1(stats.mean)} <small>дн.</small>` : "—"],
+        ["Медиана", stats ? `${fmt1(stats.median)} <small>дн.</small>` : "—"],
+        ["Разброс", stats ? `${fmt1(stats.range)} <small>дн.</small>` : "—"],
+        ["Месячные", durations.length ? `${fmt1(mean(durations))} <small>дн.</small>` : "—"]
+      ].map(([label, value]) =>
+        `<div class="stat-card"><span class="stat-label">${esc(label)}</span><span class="stat-value">${value}</span></div>`
+      ).join("");
+
+      let chartHtml;
+      if (!cycles.length) {
+        chartHtml = `
+          <div class="empty small">
+            <div class="empty-icon">📈</div>
+            <div class="empty-title">Пока нечего показать</div>
+            <div class="empty-text">График длительности циклов появится после двух отмеченных начал месячных.</div>
+          </div>`;
+      } else {
+        const maxLen = Math.max(...cycles.map(c => c.length), 1);
+        chartHtml = `
+          <div class="cycle-chart">${cycles.map(c => `
+            <div class="chart-col" style="height:100%">
+              <span class="chart-val">${c.length}</span>
+              <span class="chart-bar" style="height:${clamp(Math.round((c.length / maxLen) * 68), 4, 68)}%"></span>
+              <span class="chart-label">${esc(fmtMonthShort(c.start))}</span>
+            </div>`).join("")}</div>
+          <p class="note" style="margin-top:10px">Последние ${cycles.length} ${plural(cycles.length, ["завершённый цикл", "завершённых цикла", "завершённых циклов"])}${stats ? ` · от ${stats.min} до ${stats.max} ${daysWord(stats.max)}` : ""}. Текущий незавершённый цикл в расчёт не входит.</p>`;
+      }
+
+      let modelsHtml;
+      if (pred.available) {
+        const rows = (pred.models || []).filter(m => m.prediction != null).map(m => {
+          const nextDate = addDaysISO(pred.lastStart, Math.round(m.prediction));
+          const sharePct = Math.round((m.share || 0) * 100);
+          const metaLeft = m.active ? `вес ${sharePct}%` : "вне итогового прогноза";
+          const metaRight = m.n
+            ? `проверок: ${m.n}${m.mae != null ? ` · MAE ${fmt1(m.mae)} дн.` : ""}`
+            : "проверок пока нет";
+          return `
+            <div class="model-row">
+              <div class="model-head"><span>${esc(m.name)}</span><span>${esc(fmtShort(nextDate))}</span></div>
+              <div class="model-bar"><i style="width:${clamp(sharePct, 0, 100)}%"></i></div>
+              <div class="model-meta"><span>${esc(metaLeft)}</span><span>${esc(metaRight)}</span></div>
+            </div>`;
+        }).join("");
+        const summary = `Итоговый ориентир — ${fmtDate(pred.predictedStart)}. Уверенность: ${CONF_LABEL[pred.confidence]}.${Number.isFinite(pred.weightedMae) ? ` Средняя ошибка моделей на прошлых циклах: ${fmt1(pred.weightedMae)} дн.` : ""}`;
+        modelsHtml = `<p class="note">${esc(summary)}</p><div class="model-list">${rows}</div>`;
+      } else {
+        modelsHtml = `
+          <div class="empty small">
+            <div class="empty-icon">🧠</div>
+            <div class="empty-title">Модели пока учатся</div>
+            <div class="empty-text">Для прогноза нужна хотя бы одна завершённая длина цикла — расстояние между двумя отмеченными началами месячных.</div>
+          </div>`;
+      }
+
+      const insights = [];
+      if (stats) {
+        insights.push(`Завершённых циклов в истории: ${stats.n}, от ${stats.min} до ${stats.max} ${daysWord(stats.max)}. ${stats.range <= 4 ? "Ритм довольно стабильный." : stats.range <= 8 ? "Есть умеренные колебания длины цикла." : "Циклы заметно различаются, поэтому прогноз даётся диапазоном."}`);
+      }
+      if (pred.available) {
+        insights.push(`Сейчас идёт день ${pred.currentDay} цикла${pred.usedConditional ? " — он уже длиннее части прошлых циклов, и модель учла это в прогнозе." : "."}`);
+        if (pred.noEvidence) insights.push("Такой длинный цикл встретился впервые: опираться не на что, поэтому ориентир очень широкий.");
+      }
+      if (daily.avgSleep != null) insights.push(`Средний сон по записям — ${formatSleep(daily.avgSleep)}.`);
+      if (daily.topMood) insights.push(`Чаще всего в дневнике отмечается настроение «${daily.topMood.label}» (${daily.topMood.count} ${daysWord(daily.topMood.count)}).`);
+      if (daily.topSymptom) insights.push(`Самый частый симптом — ${daily.topSymptom.label.toLowerCase()} (${daily.topSymptom.count} ${daysWord(daily.topSymptom.count)}).`);
+      insights.push(...premenstrualInsights());
+
+      const insightsHtml = insights.length
+        ? `<div class="insight-list">${insights.map(item => `<div class="insight-item"><b>✦</b><span>${esc(item)}</span></div>`).join("")}</div><p class="note" style="margin-top:12px">Наблюдения по дневнику — не диагноз. «Перед месячными» считается по 5 дням до отмеченного начала.</p>`
+        : `
+          <div class="empty small">
+            <div class="empty-icon">🌿</div>
+            <div class="empty-title">Наблюдений пока мало</div>
+            <div class="empty-text">Отмечай настроение, симптомы и сон в дневнике — здесь появятся твои личные закономерности.</div>
+          </div>`;
+
+      const diaryHtml = daily.count
+        ? `<p class="note">Дней с записями: ${daily.count}. Средний сон: ${daily.avgSleep != null ? formatSleep(daily.avgSleep) : "—"}.${daily.topMood ? ` Частое настроение: ${daily.topMood.emoji} ${esc(daily.topMood.label)} (${daily.topMood.count} ${daysWord(daily.topMood.count)}).` : ""}${daily.topSymptom ? ` Частый симптом: ${esc(daily.topSymptom.label.toLowerCase())} (${daily.topSymptom.count} ${daysWord(daily.topSymptom.count)}).` : ""}</p>`
+        : `<p class="note">Пока нет записей. Отметь настроение, симптомы или сон — Cycle покажет личные наблюдения за 5 дней до месячных.</p>`;
+
+      mainEl.innerHTML = `
+        <section class="page">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">Аналитика</div>
+              <h1 class="page-title">Твой ритм в цифрах</h1>
+              <p class="page-sub">Только твои отметки. Всё считается прямо на устройстве.</p>
+            </div>
+          </div>
+          <div class="stat-grid">${statCards}</div>
+          <article class="card">
+            <div class="section-head"><h2>Длительность циклов</h2></div>
+            ${chartHtml}
+          </article>
+          <article class="card">
+            <div class="section-head"><h2>Модели прогноза</h2></div>
+            ${modelsHtml}
+          </article>
+          <article class="card">
+            <div class="section-head"><h2>Наблюдения</h2></div>
+            ${insightsHtml}
+          </article>
+          <article class="card">
+            <div class="section-head"><h2>Дневник</h2><button type="button" class="link-btn" data-action="open-diary">Заполнить →</button></div>
+            ${diaryHtml}
+          </article>
+        </section>`;
+    }
+
+    // ============================================================
+    // Настройки и данные
+    // ============================================================
+
+    function renderSettings() {
+      const today = todayISO();
+      const s = state.settings;
+      const partner = (state.user.partner || "").trim();
+
+      mainEl.innerHTML = `
+        <section class="page">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">Настройки</div>
+              <h1 class="page-title">Твой Cycle</h1>
+              <p class="page-sub">Профиль, отображение и резервные копии. Данные не покидают это устройство.</p>
+            </div>
+          </div>
+
+          <form id="profile-form" class="card form-stack settings-form" novalidate>
+            <div class="section-head"><h2>Профиль</h2></div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="set-name">Как тебя зовут?</label>
+                <input class="input" id="set-name" maxlength="40" placeholder="Имя" value="${esc(state.user.name || "")}">
+              </div>
+              <div class="field">
+                <label for="set-partner">Подпись на открытке</label>
+                <input class="input" id="set-partner" maxlength="40" placeholder="От кого" value="${esc(state.user.partner || "")}">
+              </div>
+            </div>
+            <div class="field">
+              <label for="set-rel">Дата начала отношений <span style="text-transform:none;letter-spacing:0;font-weight:650">(для счётчика «вместе»)</span></label>
+              <input class="input" id="set-rel" type="date" max="${today}" value="${esc(state.user.relationshipStart || "")}">
+            </div>
+            <button class="btn btn-primary btn-full" type="submit">Сохранить профиль</button>
+          </form>
+
+          <div class="card">
+            <div class="section-head"><h2>Отображение</h2></div>
+            <div class="setting-row">
+              <div class="setting-text">
+                <div class="setting-title">Тема</div>
+                <div class="setting-desc">Светлая, тёмная или как на устройстве</div>
+              </div>
+              <select class="select" id="set-theme" aria-label="Тема" style="width:auto;min-width:150px">${options([["system", "Как на устройстве"], ["light", "Светлая"], ["dark", "Тёмная"]], s.theme)}</select>
+            </div>
+            <div class="setting-row">
+              <div class="setting-text">
+                <div class="setting-title">Фертильное окно</div>
+                <div class="setting-desc">Примерная календарная оценка. Не метод контрацепции.</div>
+              </div>
+              <label class="switch"><input type="checkbox" id="set-fertility" ${s.showFertility ? "checked" : ""} aria-label="Показывать фертильное окно"><span></span></label>
+            </div>
+            <div class="setting-row">
+              <div class="setting-text">
+                <div class="setting-title">Тёплые сообщения</div>
+                <div class="setting-desc">Маленькие напоминания${partner ? ` от ${esc(partner)}` : ""} на главной</div>
+              </div>
+              <label class="switch"><input type="checkbox" id="set-romantic" ${s.romantic ? "checked" : ""} aria-label="Показывать тёплые сообщения"><span></span></label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-head"><h2>Данные</h2></div>
+            <p class="note">Всё хранится только в этом браузере, без аккаунта и сервера. Если очистить данные сайта, записи исчезнут — поэтому сохраняй резервную копию.</p>
+            <div class="data-actions">
+              <button type="button" class="btn btn-soft btn-full" data-action="export-data">💾 Скачать резервную копию</button>
+              <button type="button" class="btn btn-ghost btn-full" data-action="import-data">📥 Импортировать копию</button>
+              ${deferredInstallPrompt ? `<button type="button" class="btn btn-soft btn-full" data-action="install-app">📲 Установить на экран «Домой»</button>` : ""}
+              <button type="button" class="btn btn-danger-soft btn-full" data-action="reset-data">Очистить все данные</button>
+            </div>
+            <input type="file" id="import-file" accept="application/json,.json" hidden>
+          </div>
+
+          <div class="card about-text">
+            <div class="section-head"><h2>О приложении</h2></div>
+            <p><strong>Cycle ${esc(APP_VERSION)}</strong> — личный трекер цикла. Прогноз строится по твоим прошлым циклам и не является медицинским заключением. Приложение не определяет «безопасные дни» и не заменяет врача.</p>
+            <p style="margin-top:8px">Если месячные задерживаются дольше обычного или есть повод для беспокойства, лучше обсудить это с гинекологом.</p>
+          </div>
+        </section>`;
+
+      bindSettings();
+    }
+
+    function bindSettings() {
+      const profile = $("#profile-form");
+      if (profile) profile.addEventListener("submit", e => {
+        e.preventDefault();
+        const name = $("#set-name").value.trim().slice(0, 40);
+        const partner = $("#set-partner").value.trim().slice(0, 40);
+        const rel = $("#set-rel").value;
+        if (rel && (!isValidISO(rel) || rel > todayISO())) {
+          toast("Дата начала отношений не может быть в будущем");
+          return;
+        }
+        state.user.name = name;
+        state.user.partner = partner;
+        state.user.relationshipStart = rel && isValidISO(rel) ? rel : "";
+        persist();
+        render();
+        toast("Профиль сохранён");
+      });
+
+      const themeSel = $("#set-theme");
+      if (themeSel) themeSel.addEventListener("change", () => {
+        state.settings.theme = ["system", "light", "dark"].includes(themeSel.value) ? themeSel.value : "system";
+        persist();
+        applyTheme();
+      });
+
+      const fertility = $("#set-fertility");
+      if (fertility) fertility.addEventListener("change", () => {
+        state.settings.showFertility = fertility.checked;
+        persist();
+      });
+
+      const romantic = $("#set-romantic");
+      if (romantic) romantic.addEventListener("change", () => {
+        state.settings.romantic = romantic.checked;
+        persist();
+      });
+
+      const importInput = $("#import-file");
+      if (importInput) importInput.addEventListener("change", () => {
+        const file = importInput.files && importInput.files[0];
+        importInput.value = "";
+        if (file) importDataFile(file);
+      });
+    }
+
+    function exportData() {
+      try {
+        const payload = {
+          app: "Cycle",
+          version: APP_VERSION,
+          exportedAt: new Date().toISOString(),
+          state
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `cycle-backup-${todayISO()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        toast("Копия скачана. Файл не зашифрован — храни его бережно.");
+      } catch (e) {
+        toast("Не удалось сохранить копию");
+      }
+    }
+
+    function importDataFile(file) {
+      if (!file) return;
+      if (file.size > 5 * 1024 * 1024) {
+        toast("Файл слишком большой для резервной копии");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onerror = () => toast("Не удалось прочитать файл");
+      reader.onload = async () => {
+        let parsed;
+        try {
+          parsed = JSON.parse(String(reader.result || "").replace(/^\uFEFF/, ""));
+        } catch (e) {
+          toast("Это не JSON-файл резервной копии");
+          return;
+        }
+        const raw = parsed && typeof parsed === "object" && parsed.state && typeof parsed.state === "object"
+          ? parsed.state
+          : parsed;
+        if (!raw || typeof raw !== "object" || (!Array.isArray(raw.periods) && !raw.daily)) {
+          toast("В файле нет данных Cycle");
+          return;
+        }
+        const incoming = normalizeState(raw);
+        incoming.daily = Object.fromEntries(
+          Object.entries(incoming.daily || {}).filter(([date, entry]) =>
+            isValidISO(date) && entry && typeof entry === "object" && !Array.isArray(entry) && !isEmptyEntry(entry))
+        );
+        const periodCount = incoming.periods.length;
+        const dailyCount = Object.keys(incoming.daily).length;
+        const ok = await confirmDialog({
+          title: "Импортировать резервную копию?",
+          text: `В файле: ${periodCount} ${plural(periodCount, ["отметка", "отметки", "отметок"])} месячных и ${dailyCount} ${plural(dailyCount, ["запись", "записи", "записей"])} дневника. Текущие данные на этом устройстве будут заменены.`,
+          confirmLabel: "Импортировать"
+        });
+        if (!ok) return;
+        state = incoming;
+        repairOpenPeriods();
+        normalizePeriodsForOpen();
+        persist();
+        invalidatePrediction();
+        applyTheme();
+        render();
+        toast("Данные из копии загружены");
+      };
+      reader.readAsText(file, "utf-8");
+    }
+
+    async function resetAllData() {
+      const ok = await confirmDialog({
+        title: "Очистить все данные?",
+        text: "Все отметки месячных и записи дневника на этом устройстве будут удалены без возможности восстановления.",
+        confirmLabel: "Очистить",
+        danger: true
+      });
+      if (!ok) return;
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      state = createDefaultState();
+      invalidatePrediction();
+      ui.selectedDate = todayISO();
+      const now = parseISO(todayISO());
+      ui.calendarMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+      applyTheme();
+      render();
+      toast("Все данные удалены");
+    }
+
+    async function installApp() {
+      if (!deferredInstallPrompt) {
+        toast("Установка недоступна здесь — добавь сайт на экран «Домой» через меню браузера.");
+        return;
+      }
+      deferredInstallPrompt.prompt();
+      try { await deferredInstallPrompt.userChoice; } catch (e) {}
+      deferredInstallPrompt = null;
+      if (ui.tab === "settings") render();
+    }
+
+    // ============================================================
+    // Запуск
+    // ============================================================
+
+    function render() {
+      if (!state) return;
+      applyTheme();
+      if (ui.tab === "calendar") renderCalendar();
+      else if (ui.tab === "analytics") renderAnalytics();
+      else if (ui.tab === "settings") renderSettings();
+      else {
+        ui.tab = "today";
+        renderToday();
+      }
+      $$(".nav-btn[data-tab]").forEach(btn => {
+        const active = btn.dataset.tab === ui.tab;
+        btn.classList.toggle("active", active);
+        if (active) btn.setAttribute("aria-current", "page");
+        else btn.removeAttribute("aria-current");
+      });
+    }
+
+    document.addEventListener("click", e => {
+      const tabBtn = e.target.closest("[data-tab]");
+      if (tabBtn && !tabBtn.disabled) {
+        switchTab(tabBtn.dataset.tab);
+        return;
+      }
+      const el = e.target.closest("[data-action]");
+      if (!el || el.disabled) return;
+      const action = el.dataset.action;
+
+      if (action === "open-diary") openDiary(el.dataset.date || todayISO());
+      else if (action === "mood-quick") openDiary(todayISO(), { mood: el.dataset.mood });
+      else if (action === "select-day") selectDay(el.dataset.date);
+      else if (action === "cal-prev") shiftCalendar(-1);
+      else if (action === "cal-next") shiftCalendar(1);
+      else if (action === "cal-today") {
+        ui.selectedDate = todayISO();
+        const d = parseISO(todayISO());
+        ui.calendarMonth = new Date(d.getFullYear(), d.getMonth(), 1);
+        render();
+      }
+      else if (action === "edit-period") openPeriodModal(el.dataset.date);
+      else if (action === "period-modal") openPeriodModal(null, el.dataset.date || todayISO());
+      else if (action === "start-period-today") quickAddPeriodToday();
+      else if (action === "end-period-today") quickEndPeriodToday();
+      else if (action === "export-data") exportData();
+      else if (action === "import-data") {
+        const input = $("#import-file");
+        if (input) input.click();
+      }
+      else if (action === "reset-data") resetAllData();
+      else if (action === "install-app") installApp();
+    });
+
+    function init() {
+      state = loadState();
+      const repaired = repairOpenPeriods();
+      const before = JSON.stringify(state.periods);
+      normalizePeriodsForOpen();
+      if (repaired || before !== JSON.stringify(state.periods)) persist();
+
+      ui.tab = "today";
+      ui.selectedDate = todayISO();
+      const now = parseISO(todayISO());
+      ui.calendarMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+      applyTheme();
+      render();
+
+      window.addEventListener("beforeinstallprompt", e => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        if (ui.tab === "settings") render();
+      });
+      window.addEventListener("appinstalled", () => {
+        deferredInstallPrompt = null;
+        toast("Cycle добавлен на экран «Домой»");
+        if (ui.tab === "settings") render();
+      });
+      window.addEventListener("storage", e => {
+        if (e.key === STORAGE_KEY && !modalRoot.innerHTML) {
+          state = loadState();
+          invalidatePrediction();
+          render();
+        }
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden || !state) return;
+        if (ui.tab === "today" || ui.tab === "analytics") render();
+      });
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        });
+      }
+    }
+
+    init();
+  })();
+</script>
 </body>
 </html>
