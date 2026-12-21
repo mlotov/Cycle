@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff7fa">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Cycle — мой календарь</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+
+  <style>
+    :root {
+      color-scheme: light;
+      --bg:#fff8fb; --card:#fff; --ink:#332538; --muted:#6e606f;
+      --line:#eadde7; --pink:#a73261; --onpink:#fff;
+      --soft:#fbe5ef; --lilac:#ede8fc; --violet:#67508f;
+      --field:#fffafd; --shadow:0 12px 44px #6336550c;
+    }
+    :root[data-theme="dark"] {
+      color-scheme:dark;
+      --bg:#19151e; --card:#25202b; --ink:#f7edf5; --muted:#c2b1bf;
+      --line:#473a49; --pink:#ffa2c5; --onpink:#381425;
+      --soft:#472a3b; --lilac:#342e48; --violet:#c7b4ff;
+      --field:#211c26; --shadow:none;
+    }
+    * { box-sizing:border-box }
+    [hidden] { display:none!important }
+    body {
+      margin:0; min-height:100vh; color:var(--ink);
+      background:radial-gradient(ellipse at 85% 0,var(--lilac),transparent 36rem),var(--bg);
+      font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;
+    }
+    header,main { width:min(100% - 28px,760px); margin:auto }
+    header { display:flex; align-items:center; justify-content:space-between; padding:23px 0 12px }
+    .brand { display:flex; align-items:center; gap:10px; font-size:25px; font-weight:800; letter-spacing:-1px }
+    .brand img { width:36px; border-radius:12px }
+    main { padding:4px 0 calc(100px + env(safe-area-inset-bottom)) }
+    h1,h2,h3,p { margin:0 }
+    h1 { font-size:clamp(1.85rem,6vw,2.65rem); line-height:1.12; letter-spacing:-.05em }
+    h2 { font-size:1.24rem; line-height:1.3; letter-spacing:-.025em }
+    h3 { font-size:1rem }
+    p + p { margin-top:7px }
+    .muted,small { color:var(--muted) }
+    .kicker { color:var(--violet); font-size:.73rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase }
+    .card,.metric {
+      background:var(--card); border:1px solid var(--line);
+      border-radius:24px; padding:clamp(16px,4vw,26px); box-shadow:var(--shadow);
+    }
+    .card,.page>h1,.metrics { margin-bottom:14px }
+    .card>h2,.card>.kicker,.card>h1 { margin-bottom:9px }
+    .hero { background:linear-gradient(135deg,var(--card),var(--soft) 75%,var(--lilac)) }
+    .heroBody,.row,.pager,.histRow { display:flex; align-items:center; gap:12px }
+    .heroBody { margin:19px 0; gap:clamp(14px,4vw,28px) }
+    .dial {
+      flex:none; width:clamp(100px,26vw,135px); aspect-ratio:1; border-radius:50%;
+      background:linear-gradient(var(--card),var(--card)) padding-box,
+                 conic-gradient(from 40deg,#f58eb2,#c4a3ed,#efd6f2,#f58eb2) border-box;
+      border:8px solid transparent; display:grid; place-content:center; text-align:center;
+    }
+    .dial b { font-size:clamp(1.8rem,8vw,2.9rem); line-height:1.08; letter-spacing:-.07em }
+    .dial small { font-size:.73rem }
+    .row { flex-wrap:wrap }
+    button,input,select,textarea { font:inherit }
+    button {
+      border:0; border-radius:14px; padding:10px 15px; cursor:pointer;
+      background:var(--pink); color:var(--onpink); font-weight:680;
+    }
+    button:hover { filter:brightness(.96) }
+    button:disabled { opacity:.55; cursor:default }
+    .quiet { color:var(--ink); background:var(--soft) }
+    .danger { color:var(--pink); background:transparent; border:1px solid var(--line) }
+    :focus-visible { outline:3px solid var(--violet); outline-offset:2px }
+    form,.stack { display:grid; gap:13px; margin-top:14px }
+    label { display:grid; gap:5px; font-size:.91rem; font-weight:620 }
+    input:not([type=checkbox]),select,textarea {
+      width:100%; min-width:0; padding:10px 12px; color:var(--ink); background:var(--field);
+      border:1px solid var(--line); border-radius:12px;
+    }
+    textarea { resize:vertical; min-height:78px }
+    input[type=checkbox] { accent-color:var(--pink); width:1.1rem; height:1.1rem }
+    .check,.chip { display:inline-flex; flex-direction:row; align-items:center; gap:7px; font-weight:500 }
+    .pair,.metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px }
+    .metric { padding:15px 18px; display:grid; gap:3px }
+    .metric b { font-size:1.55rem; letter-spacing:-.04em }
+    .notice { background:var(--lilac); color:var(--ink); padding:12px 15px; border-radius:16px; margin:8px 0 14px }
+    .gate { max-width:490px; margin:6vh auto 0 }
+    .gate form { margin:18px 0 }
+    .love { background:linear-gradient(120deg,var(--soft),var(--card)); border-style:dashed }
+    .pager { justify-content:space-between; margin-bottom:14px }
+    .week,.grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px }
+    .week { text-align:center; color:var(--muted); font-size:.78rem; margin-bottom:6px }
+    .day {
+      position:relative; color:var(--ink); background:var(--field); border:2px solid transparent;
+      border-radius:12px; padding:0; height:clamp(38px,9vw,52px); font-weight:550;
+    }
+    .day.fact { background:var(--pink); color:var(--onpink) }
+    .day.pred { border:2px dashed var(--violet); color:var(--violet) }
+    .day.today { text-decoration:underline; text-underline-offset:4px }
+    .day.selected { outline:2px solid var(--ink); outline-offset:-2px }
+    .day.noted::after { content:""; position:absolute; width:5px; height:5px; border-radius:50%; background:currentColor; bottom:3px; left:calc(50% - 2.5px) }
+    .legend { font-size:.81rem; color:var(--muted); margin:12px 0 }
+    details { border-top:1px solid var(--line); margin-top:15px; padding-top:12px }
+    summary { cursor:pointer; font-weight:700 }
+    fieldset { margin:0; border:1px solid var(--line); border-radius:14px; padding:10px }
+    legend { color:var(--muted); font-size:.88rem }
+    .chips { display:flex; flex-wrap:wrap; gap:6px }
+    .chip { background:var(--lilac); border-radius:20px; padding:4px 9px; font-size:.84rem }
+    .barRow { display:grid; grid-template-columns:6.4rem 1fr 3rem; gap:9px; align-items:center; font-size:.82rem; margin:9px 0 }
+    .track { background:var(--field); border-radius:12px; overflow:hidden; height:12px }
+    .bar { height:100%; border-radius:12px; background:linear-gradient(90deg,#c5a2e8,#ee81a9) }
+    .histRow { justify-content:space-between; padding:9px 0; border-bottom:1px solid var(--line) }
+    .histRow small { text-align:right }
+    .tabs {
+      position:fixed; bottom:calc(9px + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%);
+      width:min(96%,530px); display:grid; grid-template-columns:repeat(4,1fr); gap:3px;
+      padding:6px; background:var(--card); border:1px solid var(--line); border-radius:22px;
+      box-shadow:0 6px 30px #26152d22;
+    }
+    .tabs button { background:transparent; color:var(--muted); font-size:.79rem; padding:8px 2px; border-radius:16px }
+    .tabs button span { display:block; font-size:1.1rem; line-height:1.1; margin-bottom:3px }
+    .tabs [aria-current=page] { color:var(--pink); background:var(--soft) }
+    #toast {
+      position:fixed; z-index:4; left:50%; bottom:calc(86px + env(safe-area-inset-bottom));
+      transform:translateX(-50%); width:max-content; max-width:min(92vw,620px);
+      background:var(--ink); color:var(--bg); padding:11px 16px; border-radius:15px;
+    }
+    @media(max-width:390px) { .pair { grid-template-columns:1fr } .heroBody { gap:10px } }
+    @media print {
+      body { background:white; color:black }
+      header,.tabs,.noPrint,#toast { display:none!important }
+      main { width:100%; padding:0 }
+      .card,.metric { box-shadow:none; background:white; border-color:#bbb; break-inside:avoid }
+      .histRow button { color:black; background:none; padding:0 }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="./icon.svg" alt="">Cycle</div>
+    <button id="lock" class="quiet" hidden>Закрыть дневник</button>
+  </header>
+  <main>
+    <noscript>Для локального календаря и шифрования нужен JavaScript.</noscript>
+
+    <section class="card gate" id="gate">
+      <p class="kicker">Личный календарь</p>
+      <h1 id="gateTitle">Твой ритм.</h1>
+      <p id="gateText" class="muted"></p>
+      <form id="entry">
+        <label>Пароль <input id="pass" type="password" required></label>
+        <label id="repeatRow">Повтори пароль <input id="repeat" type="password" autocomplete="new-password"></label>
+        <button id="enter">Открыть Cycle</button>
+      </form>
+      <small>Без аккаунта и отправки записей на сервер. Если очистить браузер, локальный дневник исчезнет. Делай резервные копии.</small>
+    </section>
+
+    <div id="shell" hidden>
+      <p id="dateWarning" class="notice" hidden></p>
+
+      <section id="home" class="page">
+        <article class="card hero">
+          <p id="dateline" class="kicker"></p>
+          <h1 id="hello"></h1>
+          <div class="heroBody">
+            <div class="dial"><b id="cycleDay">—</b><small>день цикла</small></div>
+            <div><h2 id="homeTitle"></h2><p id="homeText" class="muted"></p></div>
+          </div>
+          <div class="row">
+            <button id="quickStart">＋ Начало месячных</button>
+            <button id="quickDiary" class="quiet">Как я сегодня?</button>
+          </div>
+        </article>
+        <article class="card">
+          <p class="kicker">Персональный прогноз</p>
+          <h2 id="point"></h2>
+          <p id="windowText"></p>
+          <p id="conditional" class="muted"></p>
+        </article>
+        <article id="loveCard" class="card love" hidden>
+          <p class="kicker">Маленькое напоминание ♡</p>
+          <h2>Сегодня не обязательно всё успевать.</h2>
+          <p id="loveFrom"></p>
+        </article>
+      </section>
+
+      <section id="cal" class="page" hidden>
+        <h1>Календарь</h1>
+        <article class="card">
+          <div class="pager">
+            <button id="prev" class="quiet" aria-label="Предыдущий месяц">‹</button>
+            <strong id="monthLabel"></strong>
+            <button id="next" class="quiet" aria-label="Следующий месяц">›</button>
+          </div>
+          <div class="week" aria-hidden="true">
+            <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+          </div>
+          <div id="grid" class="grid"></div>
+          <p class="legend">Заливка — отмеченные месячные · пунктир — окно возможного начала, не дни кровотечения · точка — дневник.</p>
+          <label>Перейти к дате <input id="jump" type="date"></label>
+        </article>
+        <article class="card">
+          <p class="kicker">Выбранный день</p>
+          <h2 id="picked"></h2><p id="dayInfo" class="muted"></p>
+          <details id="cycleDetails">
+            <summary id="cycleSummary">Запись о месячных</summary>
+            <form id="cycleForm">
+              <div class="pair">
+                <label>Первый день <input id="start" type="date" required></label>
+                <label>Последний день кровотечения, если известен <input id="end" type="date"></label>
+              </div>
+              <label class="check"><input id="gap" type="checkbox">До этого начала есть пропуск в истории</label>
+              <small>Если были неотмеченные месячные, поставь галочку: интервал от предыдущей записи не пойдёт в расчёт.</small>
+              <div class="row">
+                <button>Сохранить запись</button>
+                <button id="dropCycle" type="button" class="danger" hidden>Удалить это начало</button>
+              </div>
+            </form>
+          </details>
+          <details id="diaryDetails">
+            <summary>Дневник самочувствия</summary>
+            <form id="diaryForm">
+              <div class="pair">
+                <label>Настроение <select id="mood"></select></label>
+                <label>Выделения <select id="flow"></select></label>
+                <label>Боль, 0–10 <input id="pain" type="number" min="0" max="10" step="1" placeholder="Не отмечено"></label>
+                <label>Сон, часов <input id="sleep" type="number" min="0" max="24" step="0.1" placeholder="Не отмечено"></label>
+              </div>
+              <fieldset><legend>Симптомы</legend><div id="symptoms" class="chips"></div></fieldset>
+              <label>Личная заметка <textarea id="note" maxlength="3000"></textarea></label>
+              <div class="row">
+                <button>Сохранить дневник</button>
+                <button id="dropDiary" type="button" class="danger" hidden>Удалить запись дня</button>
+              </div>
+            </form>
+          </details>
+        </article>
+      </section>
+
+      <section id="stats" class="page" hidden>
+        <h1>Моя статистика</h1>
+        <div id="metrics" class="metrics"></div>
+        <article class="card"><h2>Длина завершённых циклов</h2><div id="bars"></div></article>
+        <article class="card">
+          <p class="kicker">Проверка прогноза</p>
+          <h2>На сколько дней ошибалась модель?</h2>
+          <p id="backtest"></p><p id="method" class="muted"></p>
+        </article>
+        <article class="card"><h2>Отметки самочувствия</h2><p id="symStats"></p></article>
+        <article class="card"><h2>История начал</h2><div id="history"></div></article>
+        <button id="print" class="quiet noPrint">Печать сводки / PDF</button>
+      </section>
+
+      <section id="settings" class="page" hidden>
+        <h1>Мой Cycle</h1>
+        <article class="card">
+          <h2>Оформление</h2>
+          <form id="prefsForm">
+            <div class="pair">
+              <label>Как к тебе обращаться? <input id="name" maxlength="48" placeholder="Имя или прозвище"></label>
+              <label>Подпись на открытке <input id="sender" maxlength="48" placeholder="От кого"></label>
+            </div>
+            <label>Тема <select id="theme">
+              <option value="auto">Как на устройстве</option><option value="light">Светлая</option><option value="dark">Тёмная</option>
+            </select></label>
+            <label class="check"><input type="checkbox" id="love">Показывать личную открытку</label>
+            <button>Сохранить оформление</button>
+          </form>
+        </article>
+        <article class="card">
+          <h2>Мои данные</h2>
+          <p class="muted">Резервная копия защищена паролем дневника на момент скачивания. Без этого пароля её нельзя восстановить.</p>
+          <div class="stack">
+            <button id="backup" class="quiet">Скачать зашифрованную копию</button>
+          </div>
+          <details>
+            <summary>Импорт истории или восстановление копии</summary>
+            <form id="importForm">
+              <label>JSON-файл с устройства <input id="file" type="file" accept=".json,application/json" required></label>
+              <label>Пароль копии — только для зашифрованного файла
+                <input id="backupPass" type="password" autocomplete="off">
+              </label>
+              <small>История начал добавляется к записям. Полная резервная копия заменяет содержимое дневника после подтверждения.</small>
+              <button>Импортировать на это устройство</button>
+            </form>
+          </details>
+        </article>
+        <article class="card">
+          <h2>Приватность</h2>
+          <p class="muted">Пароль защищает сохранённые данные, но не открытый экран. На общем устройстве закрывай дневник после использования. Печатная сводка не зашифрована.</p>
+          <div class="stack"><button id="erase" class="danger">Удалить дневник с этого устройства</button></div>
+        </article>
+      </section>
+
+      <nav class="tabs" aria-label="Разделы">
+        <button data-page="home" aria-current="page"><span aria-hidden="true">♡</span>Сегодня</button>
+        <button data-page="cal"><span aria-hidden="true">▦</span>Календарь</button>
+        <button data-page="stats"><span aria-hidden="true">▥</span>Анализ</button>
+        <button data-page="settings"><span aria-hidden="true">☼</span>Мой Cycle</button>
+      </nav>
+    </div>
+  </main>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./cycle.js"></script>
+</body>
+</html>
