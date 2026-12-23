@@ -1,8 +1,8 @@
-// При обновлении файлов сайта поменяй v1 на v2 и т. д.
+// Офлайн-оболочка Cycle. Меняй версию кэша (v3 → v4 и т.д.) при обновлении файлов.
 const ROOT = self.registration.scope;
 const PREFIX = "cycle-app:" + new URL(ROOT).pathname + ":";
-const CACHE = PREFIX + "v1";
-const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"]
+const CACHE = PREFIX + "v3";
+const FILES = ["./", "./index.html", "./prediction.js", "./manifest.webmanifest", "./icon.svg"]
   .map(path => new URL(path, ROOT).href);
 const ROOT_URL = new URL("./", ROOT).href;
 const INDEX_URL = new URL("./index.html", ROOT).href;
@@ -19,7 +19,7 @@ self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     for (const name of await caches.keys()) {
       if (name === CACHE) continue;
-      if (name.startsWith("cycle-app:") || name.startsWith("cycle-shell:")) {
+      if (name.startsWith("cycle-app:")) {
         await caches.delete(name);
       }
     }

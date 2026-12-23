@@ -1,0 +1,10 @@
+{
+  "name": "cycle",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Cycle — личный трекер цикла: календарь, прогноз, дневник и аналитика",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/cycle/"
+  }
+}
